@@ -1523,8 +1523,31 @@
       }
     });
 
+    
+    async function loadExternalRecipes() {
+      try {
+        const res = await fetch(`data/recipes.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const ext = await res.json();
+        if (ext && typeof ext === "object") {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          data = Object.assign({}, defaultData, ext);
+          if (saved && typeof saved === "object") {
+            Object.keys(saved).forEach((cat) => {
+              const userAdded = (saved[cat] || []).filter((r) => String(r.id || "").startsWith("r_"));
+              if (userAdded.length) {
+                data[cat] = [...userAdded, ...(data[cat] || [])];
+              }
+            });
+          }
+          updateCounts();
+        }
+      } catch (_) {}
+    }
+
     updateCounts();
     updateAuthUI();
+    loadExternalRecipes();
     loadLiveKupiJson();
   </script>
 </body>
