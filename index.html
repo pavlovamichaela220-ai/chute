@@ -55,7 +55,7 @@
       min-height: 795px;
       background: var(--bg-card);
       border-radius: 38px;
-      padding: 20px 18px 92px;
+      padding: 20px 18px 94px;
       box-shadow: var(--shadow-phone);
       border: 1px solid rgba(255, 255, 255, 0.25);
       position: relative;
@@ -79,6 +79,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      cursor: pointer;
     }
 
     .brand-dot {
@@ -267,6 +268,13 @@
     .screen-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .screen-header-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
@@ -286,6 +294,86 @@
       font-size: 19px;
       font-weight: 850;
       letter-spacing: -0.3px;
+    }
+
+    .tinder-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      touch-action: pan-y;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tinder-emoji {
+      font-size: 38px;
+    }
+
+    .tinder-name {
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    .tinder-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .tinder-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .tinder-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tinder-no {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .tinder-yes {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .pantry-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pantry-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .pantry-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .full-level-stack {
@@ -593,25 +681,37 @@
 
     .bottom-nav {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
       background: var(--bg-sub);
       border: 1px solid var(--border-soft);
-      border-radius: 26px;
-      padding: 10px 18px;
+      border-radius: 28px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .nav-btn {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 750;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 14px;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      line-height: 1;
     }
 
     .nav-btn.active {
@@ -619,25 +719,27 @@
     }
 
     .fab {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: none;
-      background: var(--text-main);
-      color: var(--bg-card);
-      font-size: 25px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 27px;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 8px 20px rgba(243, 112, 75, 0.35);
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <div class="phone">
     <div class="top-bar">
-      <div class="brand">chutě<span class="brand-dot"></span></div>
+      <div class="brand" id="brandHomeBtn">chutě<span class="brand-dot"></span></div>
       <div class="top-actions">
         <button class="pill-btn accent-btn" id="exportTxtBtn" type="button" title="Uložit kompletní seznam receptů jako .txt">Uložit .txt</button>
         <button class="pill-btn" id="authBtn" type="button">Přihlásit</button>
@@ -647,10 +749,10 @@
 
     <div class="ticker-box" aria-label="Komunitní výzva">
       <div class="ticker-track" id="tickerTrack">
-        <div class="ticker-line"><span>Komunita chutě:</span> Přidejte vlastní recept, lajkujte jídla ostatních a exportujte celý seznam do .txt.</div>
-        <div class="ticker-line"><span>Sociální kuchyně:</span> Vyberte kategorii, přejeďte přes úroveň a zapojte se do diskuse u receptů.</div>
-        <div class="ticker-line"><span>Komunita chutě:</span> Přidejte vlastní recept, lajkujte jídla ostatních a exportujte celý seznam do .txt.</div>
-        <div class="ticker-line"><span>Sociální kuchyně:</span> Vyberte kategorii, přejeďte přes úroveň a zapojte se do diskuse u receptů.</div>
+        <div class="ticker-line"><span>Suroviny Tinder:</span> Přetáhni doprava = mám doma, doleva = přeskočit — algoritmus najde jídlo.</div>
+        <div class="ticker-line"><span>Komunita chutě:</span> Sdílejte recepty, dávejte srdíčka a exportujte celý seznam do .txt.</div>
+        <div class="ticker-line"><span>Suroviny Tinder:</span> Přetáhni doprava = mám doma, doleva = přeskočit — algoritmus najde jídlo.</div>
+        <div class="ticker-line"><span>Komunita chutě:</span> Sdílejte recepty, dávejte srdíčka a exportujte celý seznam do .txt.</div>
       </div>
     </div>
 
@@ -658,7 +760,7 @@
       <span id="communityStats">Komunita: 0 receptů</span>
       <label class="check-row" style="cursor:pointer;">
         <input type="checkbox" id="autoExportToggle" />
-        <span>Auto-uložit .txt při přidání</span>
+        <span>Auto-uložit .txt</span>
       </label>
     </div>
 
@@ -702,11 +804,38 @@
       </button>
     </div>
 
-    <!-- Stránka 2: Lišta přes celou stránku pro výběr náročnosti -->
+    <div class="screen-view" id="pantryTinderScreen">
+      <div class="screen-header">
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromPantryBtn" type="button">← Domů</button>
+          <div class="screen-title">Suroviny doma</div>
+        </div>
+        <button class="pill-btn" id="resetPantryBtn" type="button">Vymazat</button>
+      </div>
+
+      <div class="tinder-card" id="tinderCard">
+        <div class="tinder-emoji" id="tinderEmoji">🧄</div>
+        <div class="tinder-name" id="tinderName">česnek</div>
+        <div class="tinder-sub" id="tinderProgress">Surovina 1 z 22 · Přetáhni doprava (mám) nebo doleva (nemám)</div>
+        <div class="tinder-actions">
+          <button type="button" class="tinder-btn tinder-no" id="swipeLeftBtn">← Nemám</button>
+          <button type="button" class="tinder-btn tinder-yes" id="swipeRightBtn">Mám doma →</button>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:800;">Vybrané suroviny (kliknutím přepneš):</div>
+      <div class="pantry-chips" id="pantryChips"></div>
+
+      <div style="font-size:13px;font-weight:850;margin-top:4px;">Algoritmus doporučuje tato jídla:</div>
+      <div id="pantryMatchesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
     <div class="screen-view" id="levelScreen">
       <div class="screen-header">
-        <button class="back-btn" id="backFromLevelsBtn" type="button">← Zpět</button>
-        <div class="screen-title" id="levelScreenTitle">Polévky</div>
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromLevelsBtn" type="button">← Zpět</button>
+          <div class="screen-title" id="levelScreenTitle">Polévky</div>
+        </div>
       </div>
 
       <div class="full-level-stack" id="fullLevelStack">
@@ -736,47 +865,64 @@
       </div>
     </div>
 
-    <!-- Stránka 3: Seznam jídel dané úrovně -->
     <div class="screen-view" id="dishesScreen">
       <div class="screen-header">
-        <button class="back-btn" id="backFromDishesBtn" type="button">← Úrovně</button>
-        <div class="screen-title" id="dishesScreenTitle">Snadné polévky</div>
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromDishesBtn" type="button">← Úrovně</button>
+          <div class="screen-title" id="dishesScreenTitle">Snadné polévky</div>
+        </div>
       </div>
       <div id="dishesListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
-    <!-- Stránka 4: Detail konkrétního jídla -->
     <div class="screen-view" id="recipeDetailScreen">
       <div class="screen-header">
-        <button class="back-btn" id="backFromDetailBtn" type="button">← Zpět</button>
-        <div class="screen-title" id="recipeDetailHeading">Recept</div>
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromDetailBtn" type="button">← Zpět</button>
+          <div class="screen-title" id="recipeDetailHeading">Recept</div>
+        </div>
       </div>
       <div id="recipeDetailContainer"></div>
     </div>
 
-    <!-- Komunitní zeď -->
     <div class="screen-view" id="feedScreen">
       <div class="screen-header">
-        <button class="back-btn" id="backFromFeedBtn" type="button">← Domů</button>
-        <div class="screen-title">Komunita</div>
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromFeedBtn" type="button">← Domů</button>
+          <div class="screen-title">Komunita</div>
+        </div>
       </div>
       <div id="feedContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
-    <!-- Oblíbené -->
     <div class="screen-view" id="favoritesScreen">
       <div class="screen-header">
-        <button class="back-btn" id="backFromFavsBtn" type="button">← Domů</button>
-        <div class="screen-title">Oblíbené</div>
+        <div class="screen-header-left">
+          <button class="back-btn" id="backFromFavsBtn" type="button">← Domů</button>
+          <div class="screen-title">Oblíbené</div>
+        </div>
       </div>
       <div id="favoritesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
     <div class="bottom-nav">
-      <button class="nav-btn active" id="navHome" type="button">Kategorie</button>
-      <button class="nav-btn" id="navFeed" type="button">Komunita</button>
+      <button class="nav-btn" id="navPantry" type="button" title="Suroviny doma (Tinder)">
+        <span class="nav-ico">🥗</span>
+        <span>Suroviny</span>
+      </button>
+      <button class="nav-btn active" id="navHome" type="button" title="Kategorie a feed">
+        <span class="nav-ico">🏠</span>
+        <span>Domů</span>
+      </button>
       <button class="fab" id="openRecipeModalBtn" type="button" aria-label="Přidat recept">+</button>
-      <button class="nav-btn" id="navFavs" type="button">Oblíbené</button>
+      <button class="nav-btn" id="navSearch" type="button" title="Najít jídlo">
+        <span class="nav-ico">🔍</span>
+        <span>Hledat</span>
+      </button>
+      <button class="nav-btn" id="navFavs" type="button" title="Oblíbené">
+        <span class="nav-ico">♥</span>
+        <span>Oblíbené</span>
+      </button>
     </div>
   </div>
 
@@ -820,11 +966,44 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "chute_v4_data";
-    const USERS_KEY = "chute_v4_users";
-    const FAVS_KEY = "chute_v4_favs";
-    const LIKES_KEY = "chute_v4_likes";
-    const AUTO_EXPORT_KEY = "chute_v4_auto_export";
+    const STORAGE_KEY = "chute_v5_data";
+    const USERS_KEY = "chute_v5_users";
+    const FAVS_KEY = "chute_v5_favs";
+    const LIKES_KEY = "chute_v5_likes";
+    const PANTRY_KEY = "chute_v5_pantry";
+    const AUTO_EXPORT_KEY = "chute_v5_auto_export";
+
+    const PANTRY_ITEMS = [
+      { id: "cesnek", name: "česnek", emoji: "🧄" },
+      { id: "cibule", name: "cibule", emoji: "🧅" },
+      { id: "brambory", name: "brambory", emoji: "🥔" },
+      { id: "vejce", name: "vejce", emoji: "🥚" },
+      { id: "mleko", name: "mléko", emoji: "🥛" },
+      { id: "mouka", name: "mouka", emoji: "🌾" },
+      { id: "maslo", name: "máslo", emoji: "🧈" },
+      { id: "rajcata", name: "rajčata", emoji: "🍅" },
+      { id: "smetana", name: "smetana", emoji: "🍶" },
+      { id: "syr", name: "sýr", emoji: "🧀" },
+      { id: "testoviny", name: "těstoviny", emoji: "🍝" },
+      { id: "vyvar", name: "vývar", emoji: "🍲" },
+      { id: "mrkev", name: "mrkev", emoji: "🥕" },
+      { id: "petrzel", name: "petržel", emoji: "🌿" },
+      { id: "majoranka", name: "majoránka", emoji: "🌱" },
+      { id: "bazalka", name: "bazalka", emoji: "🍃" },
+      { id: "olej", name: "olej", emoji: "🫒" },
+      { id: "cukr", name: "cukr", emoji: "🍬" },
+      { id: "tvaroh", name: "tvaroh", emoji: "🥣" },
+      { id: "boruvky", name: "borůvky", emoji: "🫐" },
+      { id: "tunak", name: "tuňák", emoji: "🐟" },
+      { id: "dyne", name: "dýně", emoji: "🎃" }
+    ];
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
 
     function limitWords(text, maxWords = 10) {
       const words = (text || "").trim().split(/\s+/).filter(Boolean);
@@ -842,7 +1021,6 @@
           basePortions: 4,
           author: "Tomáš",
           likes: 14,
-          createdAt: "před 2 h",
           ingredients: "česnek, brambory, vývar, majoránka, sůl, pepř, pečivo",
           steps: "Brambory uvařte ve vývaru, přidejte utřený česnek a majoránku, podávejte s krutony.",
           comments: ["Klára: Rychlá a poctivá."]
@@ -855,8 +1033,7 @@
           basePortions: 3,
           author: "Klára",
           likes: 9,
-          createdAt: "před 5 h",
-          ingredients: "drcená rajčata, cibule, vývar, bazalka, olivový olej, sůl",
+          ingredients: "rajčata, cibule, vývar, bazalka, olej, sůl",
           steps: "Cibuli orestujte, zalijte rajčaty a vývarem, povařte a dochuťte bazalkou.",
           comments: []
         },
@@ -868,8 +1045,7 @@
           basePortions: 6,
           author: "Babička Marie",
           likes: 23,
-          createdAt: "včera",
-          ingredients: "hovězí kosti a maso, mrkev, celer, petržel, cibule, nudle",
+          ingredients: "hovězí maso, mrkev, celer, petržel, cibule, těstoviny",
           steps: "Vše zalijte studenou vodou a pomalu táhněte 3 hodiny, sceďte a dejte nudle.",
           comments: ["Tomáš: Klasika."]
         },
@@ -881,8 +1057,7 @@
           basePortions: 4,
           author: "David",
           likes: 17,
-          createdAt: "včera",
-          ingredients: "dýně hokaido, šalotka, zázvor, vývar, máslo, lískové ořechy",
+          ingredients: "dýně, cibule, vývar, máslo, olej",
           steps: "Dýni upečte, rozmixujte s vývarem a máslem přes jemné síto a zakápněte olejem.",
           comments: []
         }
@@ -896,9 +1071,8 @@
           basePortions: 2,
           author: "Petr",
           likes: 19,
-          createdAt: "před 3 h",
-          ingredients: "špagety, olivový olej, česnek, chilli, petrželka, parmezán",
-          steps: "Těstoviny uvařte na skus, česnek a chilli krátce prohřejte na oleji a promíchejte.",
+          ingredients: "těstoviny, olej, česnek, petržel, sýr",
+          steps: "Těstoviny uvařte na skus, česnek krátce prohřejte na oleji a promíchejte.",
           comments: ["Eva: Hotové hned."]
         },
         {
@@ -909,9 +1083,8 @@
           basePortions: 2,
           author: "Eva",
           likes: 11,
-          createdAt: "před 6 h",
-          ingredients: "penne, tuňák v oleji, citron, kapary, petrželka, pepř",
-          steps: "Uvařené těstoviny smíchejte s tuňákem, citronovou šťávou, kůrou a kapary.",
+          ingredients: "těstoviny, tuňák, petržel, olej",
+          steps: "Uvařené těstoviny smíchejte s tuňákem, citronovou šťávou a petrželkou.",
           comments: []
         },
         {
@@ -922,22 +1095,20 @@
           basePortions: 4,
           author: "Tereza",
           likes: 15,
-          createdAt: "včera",
-          ingredients: "penne, smetana, eidam, čedar, tymián, máslo",
+          ingredients: "těstoviny, smetana, sýr, máslo",
           steps: "Těstoviny promíchejte se sýrovou omáčkou a zapékejte dozlatova.",
           comments: []
         },
         {
           id: "t4",
           level: "Profi",
-          name: "Tagliatelle s lanýžovým máslem",
-          shortDesc: "Domácí vaječné tagliatelle emulgované s pecorinem a lanýžovým máslem.",
+          name: "Tagliatelle se sýrem a máslem",
+          shortDesc: "Domácí vaječné těstoviny emulgované se sýrem, vejci a máslem.",
           basePortions: 3,
           author: "David",
           likes: 21,
-          createdAt: "před 2 dny",
-          ingredients: "mouka tipo 00, žloutky, pecorino, lanýžové máslo, pepř",
-          steps: "Vyválejte těsto, uvařte tagliatelle a na pánvi spojte se sýrem a máslem.",
+          ingredients: "mouka, vejce, sýr, máslo",
+          steps: "Vyválejte těsto, uvařte a na pánvi spojte se sýrem a máslem.",
           comments: []
         }
       ],
@@ -950,8 +1121,7 @@
           basePortions: 3,
           author: "Katka",
           likes: 26,
-          createdAt: "před 4 h",
-          ingredients: "brambory, vejce, hladká mouka, česnek, majoránka, sádlo",
+          ingredients: "brambory, vejce, mouka, česnek, majoránka, olej",
           steps: "Nastrouhané brambory smíchejte s ostatními surovinami a osmahněte dozlatova.",
           comments: []
         },
@@ -963,22 +1133,20 @@
           basePortions: 6,
           author: "Karel",
           likes: 31,
-          createdAt: "včera",
-          ingredients: "hovězí zadní, kořenová zelenina, cibule, smetana, citron, knedlík",
+          ingredients: "maso, mrkev, petržel, cibule, smetana, máslo",
           steps: "Maso upečte se zeleninou, omáčku rozmixujte se smetanou a dochuťte.",
           comments: []
         },
         {
           id: "tr3",
           level: "Profi",
-          name: "Kachní prsa na červeném víně",
-          shortDesc: "Křupavá kachní prsa s lesklou redukcí z vína a výpeku.",
+          name: "Kachní prsa na másle a bylinkách",
+          shortDesc: "Křupavá kůže, šťavnaté maso a voňavý bylinkový výpek.",
           basePortions: 4,
           author: "David",
           likes: 18,
-          createdAt: "před 2 dny",
-          ingredients: "kachní prsa, červené víno, vývar, šalotka, tymián, máslo",
-          steps: "Vypečte kůži dozlatova, dopečte maso a svařte omáčku z vína a výpeku.",
+          ingredients: "maso, cibule, petržel, máslo",
+          steps: "Vypečte kůži dozlatova, dopečte maso a připravte výpek z cibule a másla.",
           comments: []
         }
       ],
@@ -987,12 +1155,11 @@
           id: "s1",
           level: "Snadné",
           name: "Palačinky s tvarohem",
-          shortDesc: "Tenké domácí palačinky plněné jemným tvarohem a skořicí.",
+          shortDesc: "Tenké domácí palačinky plněné jemným tvarohem a cukrem.",
           basePortions: 4,
           author: "Lucka",
           likes: 22,
-          createdAt: "před 1 h",
-          ingredients: "mléko, hladká mouka, vejce, tvaroh, skořice, máslo",
+          ingredients: "mléko, mouka, vejce, tvaroh, cukr, máslo",
           steps: "Ušlehejte těsto, osmahněte palačinky a naplňte oslazeným tvarohem.",
           comments: []
         },
@@ -1000,26 +1167,24 @@
           id: "s2",
           level: "Domácí",
           name: "Borůvkové knedlíky",
-          shortDesc: "Nadýchané kynuté knedlíky plněné borůvkami s máslem a tvarohem.",
+          shortDesc: "Nadýchané knedlíky plněné borůvkami s máslem a tvarohem.",
           basePortions: 6,
           author: "Babička Marie",
           likes: 29,
-          createdAt: "včera",
-          ingredients: "mouka, droždí, mléko, vejce, borůvky, tvaroh, cukr, máslo",
-          steps: "Vykynuté těsto naplňte borůvkami, uvařte ve vodě a podávejte s máslem.",
+          ingredients: "mouka, mléko, vejce, borůvky, tvaroh, cukr, máslo",
+          steps: "Těsto naplňte borůvkami, uvařte ve vodě a podávejte s máslem a tvarohem.",
           comments: []
         },
         {
           id: "s3",
           level: "Profi",
-          name: "Karamelový mille-feuille",
-          shortDesc: "Křupavé karamelizované pláty listového těsta s vanilkovým krémem diplomat.",
+          name: "Smetanový krémový dezert",
+          shortDesc: "Jemný vrstvený dezert se šlehanou smetanou, vejci a cukrem.",
           basePortions: 6,
           author: "Lukáš",
           likes: 16,
-          createdAt: "před 3 dny",
-          ingredients: "listové těsto, mléko, žloutky, vanilka, cukr, šlehačka",
-          steps: "Upečte karamelové pláty, připravte vanilkový krém a před podáváním sestavte.",
+          ingredients: "mléko, vejce, cukr, smetana, mouka",
+          steps: "Uvařte jemný krém, vychlaďte a navrstvěte se smetanou.",
           comments: []
         }
       ]
@@ -1029,7 +1194,9 @@
     let users = JSON.parse(localStorage.getItem(USERS_KEY)) || {};
     let favs = JSON.parse(localStorage.getItem(FAVS_KEY)) || [];
     let likedIds = JSON.parse(localStorage.getItem(LIKES_KEY)) || [];
+    let pantryIds = JSON.parse(localStorage.getItem(PANTRY_KEY)) || ["cesnek", "vejce", "mouka", "maslo", "mleko"];
     let autoExport = JSON.parse(localStorage.getItem(AUTO_EXPORT_KEY) || "false");
+    let tinderIndex = 0;
     let currentUser = null;
     let currentCat = null;
     let currentLevel = null;
@@ -1039,6 +1206,7 @@
 
     const screens = {
       home: document.getElementById("homeView"),
+      pantry: document.getElementById("pantryTinderScreen"),
       levels: document.getElementById("levelScreen"),
       dishes: document.getElementById("dishesScreen"),
       detail: document.getElementById("recipeDetailScreen"),
@@ -1046,21 +1214,21 @@
       favs: document.getElementById("favoritesScreen")
     };
 
-    function showScreen(name) {
-      Object.values(screens).forEach((el) => el.classList.remove("active"));
-      document.getElementById("navHome").classList.remove("active");
-      document.getElementById("navFeed").classList.remove("active");
-      document.getElementById("navFavs").classList.remove("active");
+    function setActiveNav(navId) {
+      ["navPantry", "navHome", "navSearch", "navFavs"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", id === navId);
+      });
+    }
 
+    function showScreen(name, navId = "navHome") {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
       if (name === "home") {
         screens.home.style.display = "flex";
-        document.getElementById("navHome").classList.add("active");
+        setActiveNav("navHome");
       } else {
         screens.home.style.display = "none";
         screens[name].classList.add("active");
-        if (name === "feed") document.getElementById("navFeed").classList.add("active");
-        else if (name === "favs") document.getElementById("navFavs").classList.add("active");
-        else document.getElementById("navHome").classList.add("active");
+        setActiveNav(navId);
       }
     }
 
@@ -1122,7 +1290,7 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       if (!silent) {
-        alert("Kompletní textový seznam receptů byl uložen jako chute-recepty.txt (ve výchozí složce stahování prohlížeče).");
+        alert("Kompletní textový seznam receptů byl uložen jako chute-recepty.txt.");
       }
     }
 
@@ -1142,6 +1310,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       localStorage.setItem(FAVS_KEY, JSON.stringify(favs));
       localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
+      localStorage.setItem(PANTRY_KEY, JSON.stringify(pantryIds));
       updateCounts();
     }
 
@@ -1164,6 +1333,133 @@
       document.getElementById("authBtn").textContent = currentUser ? currentUser : "Přihlásit";
     }
 
+    function rankRecipesByPantry() {
+      const selectedNames = pantryIds
+        .map((id) => PANTRY_ITEMS.find((p) => p.id === id))
+        .filter(Boolean)
+        .map((p) => normalizeText(p.name));
+
+      const all = getAllRecipesWithMeta();
+      return all
+        .map((item) => {
+          const ingNorm = normalizeText(item.ingredients);
+          const tokens = ingNorm
+            .split(/[,;]+/)
+            .map((t) => t.trim())
+            .filter(Boolean);
+
+          let matchedCount = 0;
+          const missing = [];
+          tokens.forEach((tok) => {
+            const has = selectedNames.some((s) => tok.includes(s) || s.includes(tok));
+            if (has) matchedCount += 1;
+            else missing.push(tok);
+          });
+
+          const total = Math.max(tokens.length, 1);
+          const score = Math.round((matchedCount / total) * 100);
+          return { ...item, matchedCount, total, score, missing };
+        })
+        .sort((a, b) => b.score - a.score || b.matchedCount - a.matchedCount);
+    }
+
+    function renderPantryTinder() {
+      const item = PANTRY_ITEMS[tinderIndex % PANTRY_ITEMS.length];
+      const hasItem = pantryIds.includes(item.id);
+      document.getElementById("tinderEmoji").textContent = item.emoji;
+      document.getElementById("tinderName").textContent = `${item.name} ${hasItem ? "(máš doma)" : ""}`;
+      document.getElementById("tinderProgress").textContent =
+        `Surovina ${tinderIndex + 1} z ${PANTRY_ITEMS.length} · Vybráno: ${pantryIds.length}`;
+
+      const chipsEl = document.getElementById("pantryChips");
+      chipsEl.innerHTML = "";
+      PANTRY_ITEMS.forEach((p, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "pantry-chip" + (pantryIds.includes(p.id) ? " active" : "");
+        chip.textContent = `${p.emoji} ${p.name}`;
+        chip.addEventListener("click", () => {
+          if (pantryIds.includes(p.id)) {
+            pantryIds = pantryIds.filter((x) => x !== p.id);
+          } else {
+            pantryIds.push(p.id);
+          }
+          tinderIndex = idx;
+          saveAll();
+          renderPantryTinder();
+        });
+        chipsEl.appendChild(chip);
+      });
+
+      const matchesEl = document.getElementById("pantryMatchesList");
+      matchesEl.innerHTML = "";
+      const ranked = rankRecipesByPantry().slice(0, 6);
+      ranked.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "clean-dish-card";
+        const missingText = r.missing.length ? `Chybí: ${r.missing.slice(0, 3).join(", ")}` : "Máš všechny suroviny!";
+        card.innerHTML = `
+          <div class="clean-dish-row">
+            <span class="clean-dish-name">${r.name}</span>
+            <span style="font-size:11px;font-weight:800;color:var(--accent);">Shoda ${r.score}%</span>
+          </div>
+          <div class="clean-dish-short">${limitWords(r.shortDesc || r.steps, 10)}</div>
+          <div class="dish-meta-line">
+            <span>${r.category} · ${r.level}</span>
+            <span>${missingText}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          previousScreen = "pantry";
+          openRecipeDetail(r.id);
+        });
+        matchesEl.appendChild(card);
+      });
+    }
+
+    function swipeIngredient(keep) {
+      const item = PANTRY_ITEMS[tinderIndex % PANTRY_ITEMS.length];
+      if (keep && !pantryIds.includes(item.id)) {
+        pantryIds.push(item.id);
+      } else if (!keep && pantryIds.includes(item.id)) {
+        pantryIds = pantryIds.filter((x) => x !== item.id);
+      }
+      tinderIndex = (tinderIndex + 1) % PANTRY_ITEMS.length;
+      saveAll();
+      renderPantryTinder();
+    }
+
+    const tinderCard = document.getElementById("tinderCard");
+    let tinderStartX = null;
+    tinderCard.addEventListener("pointerdown", (e) => {
+      tinderStartX = e.clientX;
+    });
+    tinderCard.addEventListener("pointermove", (e) => {
+      if (tinderStartX === null) return;
+      const dx = e.clientX - tinderStartX;
+      tinderCard.style.transform = `translateX(${dx * 0.35}px) rotate(${dx * 0.02}deg)`;
+    });
+    tinderCard.addEventListener("pointerup", (e) => {
+      if (tinderStartX === null) return;
+      const dx = e.clientX - tinderStartX;
+      tinderStartX = null;
+      tinderCard.style.transform = "";
+      if (dx > 40) swipeIngredient(true);
+      else if (dx < -40) swipeIngredient(false);
+    });
+    tinderCard.addEventListener("pointercancel", () => {
+      tinderStartX = null;
+      tinderCard.style.transform = "";
+    });
+
+    document.getElementById("swipeLeftBtn").addEventListener("click", () => swipeIngredient(false));
+    document.getElementById("swipeRightBtn").addEventListener("click", () => swipeIngredient(true));
+    document.getElementById("resetPantryBtn").addEventListener("click", () => {
+      pantryIds = [];
+      saveAll();
+      renderPantryTinder();
+    });
+
     function openLevelScreen(cat) {
       currentCat = cat;
       document.getElementById("levelScreenTitle").textContent = cat;
@@ -1171,7 +1467,7 @@
         const count = data[cat].filter((r) => r.level === lvl).length;
         document.getElementById("badge-" + lvl).textContent = count + " · Otevřít →";
       });
-      showScreen("levels");
+      showScreen("levels", "navHome");
     }
 
     function createRecipeCardElement(r, fromScreen = "dishes") {
@@ -1239,7 +1535,7 @@
           container.appendChild(createRecipeCardElement(r, "dishes"));
         });
       }
-      showScreen("dishes");
+      showScreen("dishes", "navHome");
     }
 
     function openFeed() {
@@ -1249,14 +1545,14 @@
       all.forEach((item) => {
         container.appendChild(createRecipeCardElement(item._ref, "feed"));
       });
-      showScreen("feed");
+      showScreen("feed", "navHome");
     }
 
     function openRecipeDetail(recipeId) {
       currentRecipeId = recipeId;
       portionMultiplier = 1;
       renderRecipeDetail();
-      showScreen("detail");
+      showScreen("detail", "navHome");
     }
 
     function renderRecipeDetail() {
@@ -1334,24 +1630,23 @@
           container.appendChild(createRecipeCardElement(item._ref, "favs"));
         });
       }
-      showScreen("favs");
+      showScreen("favs", "navFavs");
     }
 
-    // Vyhledávání v reálném čase
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
+    function runSearch(queryText) {
+      const q = normalizeText((queryText || "").trim());
       if (!q) {
-        showScreen("home");
+        showScreen("home", "navHome");
         return;
       }
       const matches = getAllRecipesWithMeta().filter(
         (r) =>
-          r.name.toLowerCase().includes(q) ||
-          (r.author || "").toLowerCase().includes(q) ||
-          (r.shortDesc || "").toLowerCase().includes(q) ||
-          (r.ingredients || "").toLowerCase().includes(q)
+          normalizeText(r.name).includes(q) ||
+          normalizeText(r.author || "").includes(q) ||
+          normalizeText(r.shortDesc || "").includes(q) ||
+          normalizeText(r.ingredients || "").includes(q)
       );
-      document.getElementById("dishesScreenTitle").textContent = `Hledání: "${e.target.value.trim()}"`;
+      document.getElementById("dishesScreenTitle").textContent = `Hledání: "${queryText.trim()}"`;
       const container = document.getElementById("dishesListContainer");
       container.innerHTML = "";
       if (!matches.length) {
@@ -1361,10 +1656,26 @@
           container.appendChild(createRecipeCardElement(item._ref, "dishes"));
         });
       }
-      showScreen("dishes");
+      showScreen("dishes", "navSearch");
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", (e) => runSearch(e.target.value));
+
+    document.getElementById("navSearch").addEventListener("click", () => {
+      searchInput.focus();
+      if (searchInput.value.trim()) {
+        runSearch(searchInput.value);
+      } else {
+        setActiveNav("navSearch");
+      }
     });
 
-    // Přejetí myší/prstem přes lištu úrovní
+    document.getElementById("navPantry").addEventListener("click", () => {
+      renderPantryTinder();
+      showScreen("pantry", "navPantry");
+    });
+
     const levelStack = document.getElementById("fullLevelStack");
     let dragStartY = null;
     levelStack.addEventListener("pointerdown", (e) => {
@@ -1391,13 +1702,17 @@
       btn.addEventListener("click", () => openLevelScreen(btn.dataset.cat));
     });
 
-    document.getElementById("backFromLevelsBtn").addEventListener("click", () => showScreen("home"));
-    document.getElementById("backFromDishesBtn").addEventListener("click", () => showScreen("levels"));
-    document.getElementById("backFromDetailBtn").addEventListener("click", () => showScreen(previousScreen || "dishes"));
-    document.getElementById("backFromFeedBtn").addEventListener("click", () => showScreen("home"));
-    document.getElementById("backFromFavsBtn").addEventListener("click", () => showScreen("home"));
-    document.getElementById("navHome").addEventListener("click", () => showScreen("home"));
-    document.getElementById("navFeed").addEventListener("click", openFeed);
+    document.getElementById("brandHomeBtn").addEventListener("click", () => showScreen("home", "navHome"));
+    document.getElementById("backFromPantryBtn").addEventListener("click", () => showScreen("home", "navHome"));
+    document.getElementById("backFromLevelsBtn").addEventListener("click", () => showScreen("home", "navHome"));
+    document.getElementById("backFromDishesBtn").addEventListener("click", () => showScreen("levels", "navHome"));
+    document.getElementById("backFromDetailBtn").addEventListener("click", () => {
+      const target = previousScreen || "dishes";
+      showScreen(target, target === "pantry" ? "navPantry" : target === "favs" ? "navFavs" : "navHome");
+    });
+    document.getElementById("backFromFeedBtn").addEventListener("click", () => showScreen("home", "navHome"));
+    document.getElementById("backFromFavsBtn").addEventListener("click", () => showScreen("home", "navHome"));
+    document.getElementById("navHome").addEventListener("click", () => showScreen("home", "navHome"));
     document.getElementById("navFavs").addEventListener("click", openFavorites);
 
     document.getElementById("exportTxtBtn").addEventListener("click", () => exportRecipesToTxt(false));
@@ -1473,7 +1788,6 @@
         basePortions,
         author: currentUser,
         likes: 1,
-        createdAt: "právě teď",
         ingredients,
         steps,
         comments: []
