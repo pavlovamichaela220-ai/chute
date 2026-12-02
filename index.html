@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chutě v1.02 — receptář</title>
+  <title>chutě v1.03 — receptář</title>
   <style>
     :root {
       --bg-outer: #ff6a3d;
@@ -772,7 +772,7 @@
     <div class="top-bar">
       <div class="brand-wrap" id="brandBtn">
         <div class="brand">chutě<span class="brand-dot"></span></div>
-        <span class="version-badge" id="appVersionBadge">v1.02</span>
+        <span class="version-badge" id="appVersionBadge">v1.03</span>
       </div>
       <div class="top-actions">
         <button class="pill-btn neon-txt" id="exportTxtBtn" type="button">Seznam .txt</button>
@@ -954,10 +954,10 @@
   </div>
 
   <script>
-    const APP_VERSION = "v1.02";
-    const STORAGE_KEY = "chute_v9_data";
-    const USERS_KEY = "chute_v9_users";
-    const FAVS_KEY = "chute_v9_favs";
+    const APP_VERSION = "v1.03";
+    const STORAGE_KEY = "chute_v10_data";
+    const USERS_KEY = "chute_v10_users";
+    const FAVS_KEY = "chute_v10_favs";
     const DEV_PASS = "smazakshranolkama";
 
     let liveKupiData = null;
@@ -989,7 +989,7 @@
     function estimateIngredientBasePrice(ingName) {
       const liveOffers = getLiveOffersForIngredient(ingName);
       if (liveOffers.length > 0 && typeof liveOffers[0].price === "number") {
-        return Math.max(5, Math.round(liveOffers[0].price));
+        return Math.max(2, Math.round(liveOffers[0].price));
       }
       const s = (ingName || "").toLowerCase();
       if (s.includes("maso") || s.includes("kachn") || s.includes("hověz") || s.includes("tuňák") || s.includes("sýr") || s.includes("parmezán") || s.includes("pecorino") || s.includes("máslo")) return 48;
@@ -1011,7 +1011,7 @@
 
     async function loadLiveKupiJson() {
       try {
-        const res = await fetch(`scraper/offers_live.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`scraper/offers_live.json?live_ts=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return;
         liveKupiData = await res.json();
         if (currentRecipeId) {
@@ -1022,7 +1022,7 @@
           }
         }
       } catch (_) {
-        // Fallback na odhadované ceny, pokud offers_live.json ještě není vygenerovaný
+        // Fallback na odhadované ceny
       }
     }
 
@@ -1114,7 +1114,7 @@
         lines.push(`KATEGORIE: ${cat.toUpperCase()}`);
         data[cat].forEach((r, i) => {
           const price = computeRecipePrice(r, 1);
-          lines.push(`${i + 1}. ${r.name} [${r.level}] — odhad ceny: cca ${price.total} Kč`);
+          lines.push(`${i + 1}. ${r.name} [${r.level}] — cena: cca ${price.total} Kč`);
           lines.push(`   Popis: ${r.shortDesc || ""}`);
           lines.push(`   Porce: ${r.basePortions || 2}`);
           lines.push(`   Suroviny: ${r.ingredients}`);
@@ -1158,7 +1158,7 @@
           const liveOffers = getLiveOffersForIngredient(ing);
           if (liveOffers.length > 0) {
             const best = liveOffers[0];
-            const bestPrice = Math.max(5, Math.round(best.price * portionMultiplier));
+            const bestPrice = Math.max(2, Math.round(best.price * portionMultiplier));
             SUPERMARKETS.forEach((m) => {
               const matchStoreOffer = liveOffers.find((o) => o.shop.toLowerCase() === m.name.toLowerCase());
               const storePrice = matchStoreOffer
@@ -1166,8 +1166,9 @@
                 : Math.round(best.price * portionMultiplier * m.mult);
               storeTotals[m.name] += storePrice;
             });
-            const shopLabel = best.shop && best.shop !== "Akce Supermarket" ? best.shop : "nejlevnější nabídka z Kupi.cz";
-            return `<div class="comment-item">• <strong>${ing}</strong> — <strong>${shopLabel}</strong> (${bestPrice} Kč · ${best.unit})</div>`;
+            const shopLabel = best.shop && best.shop !== "Supermarket" ? best.shop : "Kupi.cz";
+            const stamp = best.fetched_at || (liveKupiData && liveKupiData.updated_at) || "";
+            return `<div class="comment-item">• <strong>${ing}</strong> — <strong>${shopLabel}</strong> (${bestPrice} Kč · ${best.unit})${stamp ? `<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Live data Kupi.cz (${stamp})</div>` : ""}</div>`;
           } else {
             const est = Math.max(5, Math.round(estimateIngredientBasePrice(ing) * portionMultiplier));
             SUPERMARKETS.forEach((m) => {
@@ -1183,9 +1184,9 @@
         .sort((a, b) => a.totalStore - b.totalStore);
 
       const cheapest = rankedMarkets[0];
-      const liveInfoText = liveKupiData && liveKupiData.updated_at
+      const liveBannerText = liveKupiData && liveKupiData.updated_at
         ? `Live data Kupi.cz (${liveKupiData.updated_at})`
-        : "Odhad cen (spusť scraper/scraper.py pro čerstvá data z Kupi.cz)";
+        : "Čekám na data Kupi.cz";
 
       const marketCardsHtml = rankedMarkets
         .map((m, i) => `
@@ -1204,9 +1205,9 @@
 
       container.innerHTML = `
         <div class="recipe-detail-box">
-          <div style="font-size:11px;font-weight:850;color:var(--accent);">DOPORUČENÝ SUPERMARKET</div>
+          <div style="font-size:11px;font-weight:850;color:var(--accent);">${liveBannerText}</div>
           <div style="font-size:17px;font-weight:900;">Nejlevněji nakoupíš v: ${cheapest.name} (cca ${cheapest.totalStore} Kč)</div>
-          <div class="recipe-text">Recept: <strong>${recipe.name}</strong> · násobek porcí: <strong>${portionMultiplier}×</strong> · ${liveInfoText}</div>
+          <div class="recipe-text">Recept: <strong>${recipe.name}</strong> · násobek porcí: <strong>${portionMultiplier}×</strong></div>
         </div>
         <div style="font-size:13px;font-weight:850;">Suroviny na jídlo a kde je koupit nejlevněji:</div>
         <div style="display:flex;flex-direction:column;gap:6px;">${ingListHtml}</div>
@@ -1263,6 +1264,7 @@
     function openRecipeDetail(recipeId) {
       currentRecipeId = recipeId;
       portionMultiplier = 1;
+      loadLiveKupiJson();
       renderRecipeDetail();
       showScreen("detail");
     }
@@ -1399,8 +1401,10 @@
         devGateModal.classList.remove("open");
         const recipe = findRecipeById(currentRecipeId);
         if (recipe) {
-          renderSupermarketPage(recipe);
-          showScreen("market");
+          loadLiveKupiJson().then(() => {
+            renderSupermarketPage(recipe);
+            showScreen("market");
+          });
         }
       } else {
         document.getElementById("devErrorMsg").style.display = "block";

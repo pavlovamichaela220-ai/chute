@@ -64,24 +64,6 @@ def slugify_cs(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", without_accents).strip("-")
 
 
-def _load_cache() -> dict:
-    if CACHE_FILE.exists():
-        try:
-            return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            return {}
-    return {}
-
-
-def _save_cache(cache: dict) -> None:
-    try:
-        CACHE_FILE.write_text(
-            json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-    except Exception:
-        pass
-
-
 def _detect_shop(el, fallback_text: str) -> str:
     extra_parts = [fallback_text]
     for tag in el.find_all(["img", "a", "span", "div"]):
@@ -93,22 +75,30 @@ def _detect_shop(el, fallback_text: str) -> str:
     for shop in SHOPS:
         if re.search(rf"(?<![a-z0-9]){re.escape(shop.lower())}(?![a-z0-9])", combined):
             return shop
-    return "Akce Supermarket"
+    return "Supermarket"
 
 
-def _parse_price(text: str):
-    match = re.search(r"(\d{1,4}(?:[\s\u00a0.,]\d{1,2})?)\s*Kč", text)
-    if not match:
-        return None
-    raw = match.group(1).replace(" ", "").replace("\u00a0", "").replace(",", ".")
-    try:
-        val = float(raw)
-        return val if 0.5 <= val <= 50000 else None
-    except ValueError:
-        return None
+def _parse_offer_price(text: str):
+    """
+    Hledá cenu v Kč, ale vyhýbá se čistě přepočtovým cenám za jednotku jako '11,98 Kč / 1 kg',
+    pokud je v textu přítomna i hlavní cena.
+    """
+    cleaned = re.sub(r"\d{1,4}(?:[\s\u00a0.,]\d{1,2})?\s*Kč\s*/\s*\d*\s*(?:kg|g|l|ml|ks)", " ", text, flags=re.IGNORECASE)
+    matches = re.findall(r"(\d{1,4}(?:[\s\u00a0.,]\d{1,2})?)\s*Kč", cleaned)
+    if not matches:
+        matches = re.findall(r"(\d{1,4}(?:[\s\u00a0.,]\d{1,2})?)\s*Kč", text)
+    for raw_num in matches:
+        raw = raw_num.replace(" ", "").replace("\u00a0", "").replace(",", ".")
+        try:
+            val = float(raw)
+            if 1.0 <= val <= 5000:
+                return val
+        except ValueError:
+            continue
+    return None
 
 
-def _extract_offers_from_html(html_text: str, page_url: str) -> list:
+def _extract_offers_from_html(html_text: str, page_url: str, fetched_at: str) -> list:
     soup = BeautifulSoup(unescape(html_text), "html.parser")
     offers = []
 
@@ -119,13 +109,13 @@ def _extract_offers_from_html(html_text: str, page_url: str) -> list:
 
     for el in candidates:
         block_text = " ".join(el.get_text(" ", strip=True).split())
-        if not block_text or "Kč" not in block_text or len(block_text) > 500:
+        if not block_text or "Kč" not in block_text or len(block_text) > 420:
             continue
         if block_text in seen_blocks:
             continue
         seen_blocks.add(block_text)
 
-        price = _parse_price(block_text)
+        price = _parse_offer_price(block_text)
         if price is None:
             continue
 
@@ -135,12 +125,12 @@ def _extract_offers_from_html(html_text: str, page_url: str) -> list:
             block_text,
             re.IGNORECASE,
         )
-        valid_until = valid_match.group(1) if valid_match else "akční nabídka"
+        valid_until = valid_match.group(1) if valid_match else "aktuální sleva"
 
         unit_match = re.search(
             r"(\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml|ks))\b", block_text, re.IGNORECASE
         )
-        unit = unit_match.group(1) if unit_match else "1 bal."
+        unit = unit_match.group(1) if unit_match else "balení"
 
         link_el = el.find("a", href=True)
         offer_url = urljoin(page_url, link_el["href"]) if link_el else page_url
@@ -153,6 +143,7 @@ def _extract_offers_from_html(html_text: str, page_url: str) -> list:
                 "valid_until": valid_until,
                 "url": offer_url,
                 "source_page": page_url,
+                "fetched_at": fetched_at,
             }
         )
 
@@ -175,13 +166,8 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
     if not product_clean:
         return []
 
-    cache = _load_cache()
-    now = time.time()
-    cached = cache.get(product_clean)
-    if cache_ttl_seconds > 0 and cached and (now - cached.get("ts", 0)) < cache_ttl_seconds:
-        return cached.get("offers", [])
-
     all_offers = []
+    now_str = time.strftime("%Y-%m-%d %H:%M:%S")
 
     for candidate_url in build_candidate_urls(product_clean):
         try:
@@ -189,7 +175,8 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
             if resp.status_code == 404:
                 continue
             resp.raise_for_status()
-            parsed = _extract_offers_from_html(resp.text, resp.url)
+            fetched_stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+            parsed = _extract_offers_from_html(resp.text, resp.url, fetched_stamp)
             if parsed:
                 all_offers.extend(parsed)
                 if "/slevy/" in resp.url or "/sleva/" in resp.url:
@@ -198,7 +185,7 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
             print(f"[scraper] Chyba u '{candidate_url}': {exc}")
 
     if not all_offers:
-        return cached.get("offers", []) if cached else []
+        return []
 
     unique_offers = {}
     for offer in all_offers:
@@ -206,11 +193,7 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
         if key not in unique_offers:
             unique_offers[key] = offer
 
-    sorted_offers = sorted(unique_offers.values(), key=lambda x: x["price"])[:20]
-
-    cache[product_clean] = {"ts": now, "offers": sorted_offers}
-    _save_cache(cache)
-    return sorted_offers
+    return sorted(unique_offers.values(), key=lambda x: x["price"])[:20]
 
 
 def build_live_json(items: Optional[list] = None, cache_ttl_seconds: int = 0) -> dict:
@@ -235,6 +218,6 @@ def build_live_json(items: Optional[list] = None, cache_ttl_seconds: int = 0) ->
 
 if __name__ == "__main__":
     data = build_live_json(cache_ttl_seconds=0)
-    print(f"Vygenerováno {len(data['ingredients'])} surovin do {LIVE_JSON_FILE.name} ({data['updated_at']})")
+    print(f"Live data Kupi.cz ({data['updated_at']}) — uloženo {len(data['ingredients'])} surovin")
     for sample in ["brambory", "paprika červená"]:
         print(f"  {sample}:", data["ingredients"].get(sample, [])[:2])
