@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chutě — receptář</title>
+  <title>chutě v1.01 — receptář</title>
   <style>
     :root {
       --bg-outer: #ff6a3d;
@@ -105,14 +105,32 @@
       z-index: 2;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
     .brand {
       font-size: 25px;
       font-weight: 900;
       letter-spacing: -0.8px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      cursor: pointer;
+      gap: 7px;
+    }
+
+    .version-badge {
+      font-size: 11px;
+      font-weight: 850;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: var(--text-main);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.25);
+      letter-spacing: 0.2px;
     }
 
     .brand-dot {
@@ -752,7 +770,10 @@
 <body>
   <div class="phone">
     <div class="top-bar">
-      <div class="brand" id="brandBtn">chutě<span class="brand-dot"></span></div>
+      <div class="brand-wrap" id="brandBtn">
+        <div class="brand">chutě<span class="brand-dot"></span></div>
+        <span class="version-badge" id="appVersionBadge">v1.01</span>
+      </div>
       <div class="top-actions">
         <button class="pill-btn neon-txt" id="exportTxtBtn" type="button">Seznam .txt</button>
         <button class="pill-btn" id="authBtn" type="button">Přihlásit</button>
@@ -933,9 +954,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "chute_v7_data";
-    const USERS_KEY = "chute_v7_users";
-    const FAVS_KEY = "chute_v7_favs";
+    const APP_VERSION = "v1.01";
+    const STORAGE_KEY = "chute_v8_data";
+    const USERS_KEY = "chute_v8_users";
+    const FAVS_KEY = "chute_v8_favs";
     const DEV_PASS = "smazakshranolkama";
 
     const SUPERMARKETS = [
@@ -1005,6 +1027,8 @@
     let currentRecipeId = null;
     let portionMultiplier = 1;
 
+    document.getElementById("appVersionBadge").textContent = APP_VERSION;
+
     const screens = {
       home: document.getElementById("homeView"),
       levels: document.getElementById("levelScreen"),
@@ -1046,7 +1070,7 @@
     }
 
     function exportRecipesToTxt() {
-      const lines = ["CHUTĚ — KOMPLETNÍ SEZNAM RECEPTŮ", "========================================", ""];
+      const lines = [`CHUTĚ (${APP_VERSION}) — KOMPLETNÍ SEZNAM RECEPTŮ`, "========================================", ""];
       Object.keys(data).forEach((cat) => {
         lines.push(`KATEGORIE: ${cat.toUpperCase()}`);
         data[cat].forEach((r, i) => {
@@ -1097,7 +1121,7 @@
 
       const cheapest = rankedMarkets[0];
       const ingListHtml = priceInfo.parts
-        .map((ing, idx) => {
+        .map((ing) => {
           const baseIng = Math.max(5, Math.round(estimateIngredientBasePrice(ing) * portionMultiplier * cheapest.mult));
           return `<div class="comment-item">• <strong>${ing}</strong> — nejlevněji v <strong>${cheapest.name}</strong> (cca ${baseIng} Kč)</div>`;
         })
