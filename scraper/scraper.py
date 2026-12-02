@@ -65,10 +65,16 @@ def _save_cache(cache: dict) -> None:
         pass
 
 
-def _detect_shop(text: str) -> str:
-    low = text.lower()
+def _detect_shop(el, fallback_text: str) -> str:
+    extra_parts = [fallback_text]
+    for tag in el.find_all(["img", "a", "span", "div"]):
+        for attr in ("alt", "title", "data-shop", "data-store"):
+            val = tag.get(attr)
+            if val:
+                extra_parts.append(str(val))
+    combined = " ".join(extra_parts).lower()
     for shop in SHOPS:
-        if re.search(rf"\b{re.escape(shop.lower())}\b", low):
+        if re.search(rf"(?<![a-z0-9]){re.escape(shop.lower())}(?![a-z0-9])", combined):
             return shop
     return "Akce Supermarket"
 
@@ -106,7 +112,7 @@ def _extract_offers_from_html(html_text: str, page_url: str) -> list[dict]:
         if price is None:
             continue
 
-        shop = _detect_shop(block_text)
+        shop = _detect_shop(el, block_text)
         valid_match = re.search(
             r"(plat[íi]\s*(?:do\s*)?(?:[0-9]{1,2}\.[0-9]{1,2}\.?|dnes|z[íi]tra))",
             block_text,
