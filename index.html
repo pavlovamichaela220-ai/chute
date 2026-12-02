@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chutě — komunitní receptář</title>
+  <style>
+    :root {
+      --bg-outer: #f3704b;
+      --bg-outer-2: #e75832;
+      --bg-card: #ffffff;
+      --bg-sub: #f6f6f8;
+      --bg-elevated: #fcfcfd;
+      --text-main: #14151a;
+      --text-muted: #5d606d;
+      --border-soft: #e6e7ec;
+      --accent: #f3704b;
+      --shadow-phone: 0 28px 70px rgba(0, 0, 0, 0.32);
+    }
+
+    body.dark {
+      --bg-outer: #191210;
+      --bg-outer-2: #0f0b0a;
+      --bg-card: #12151f;
+      --bg-sub: #1a1f2e;
+      --bg-elevated: #21283b;
+      --text-main: #f5f7fc;
+      --text-muted: #9fa7bd;
+      --border-soft: #283047;
+      --accent: #ff8562;
+      --shadow-phone: 0 28px 75px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, var(--bg-outer), var(--bg-outer-2));
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      min-height: 795px;
+      background: var(--bg-card);
+      border-radius: 38px;
+      padding: 20px 18px 92px;
+      box-shadow: var(--shadow-phone);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -0.7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ticker-box {
+      overflow: hidden;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 9px 13px;
+      height: 54px;
+    }
+
+    .ticker-track {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      animation: scrollUp 10s linear infinite;
+    }
+
+    .ticker-box:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .ticker-line {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .ticker-line span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pill-card {
+      border-radius: 38px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      min-height: 94px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .pill-card:hover {
+      transform: translateY(-2px) scale(1.008);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .pill-soups { background: #ffe4a3; color: #261b05; }
+    .pill-pasta { background: #e5dcff; color: #1b1236; }
+    .pill-trad  { background: #d6f3e2; color: #0e2b1c; }
+    .pill-sweet { background: #ffd8e4; color: #36101e; }
+
+    .pill-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pill-sub {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      opacity: 0.72;
+    }
+
+    .pill-title {
+      font-size: 22px;
+      font-weight: 850;
+      letter-spacing: -0.4px;
+    }
+
+    .pill-count {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .pill-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      flex-shrink: 0;
+    }
+
+    .screen-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 565px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .screen-view.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .screen-title {
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -0.3px;
+    }
+
+    .full-level-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      touch-action: pan-y;
+    }
+
+    .full-level-card {
+      width: 100%;
+      border-radius: 28px;
+      padding: 18px 20px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .full-level-card:hover,
+    .full-level-card.hovered {
+      transform: translateY(-2px);
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+    }
+
+    .full-level-name {
+      font-size: 18px;
+      font-weight: 850;
+    }
+
+    .full-level-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .full-level-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .clean-dish-card {
+      width: 100%;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 15px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .clean-dish-card:hover {
+      transform: translateX(3px);
+      border-color: var(--accent);
+    }
+
+    .clean-dish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .clean-dish-name {
+      font-size: 16px;
+      font-weight: 850;
+      color: var(--text-main);
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .clean-dish-short {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .recipe-detail-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .portion-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .portion-pill {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .portion-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .recipe-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .comments-box {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comment-item {
+      font-size: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      border-radius: 12px;
+    }
+
+    .comment-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .comment-row input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+    }
+
+    .comment-row button {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 26px;
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .modal textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 750;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--text-main);
+    }
+
+    .fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-main);
+      color: var(--bg-card);
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="top-bar">
+      <div class="brand">chutě<span class="brand-dot"></span></div>
+      <div class="top-actions">
+        <button class="pill-btn" id="authBtn" type="button">Přihlásit</button>
+        <button class="pill-btn" id="themeToggle" type="button">Tmavý</button>
+      </div>
+    </div>
+
+    <div class="ticker-box" aria-label="Komunitní výzva">
+      <div class="ticker-track">
+        <div class="ticker-line"><span>Komunita chutě:</span> Pokud chcete přispět vlastním receptem, stačí krátké přihlášení (jméno + heslo) proti overspamu.</div>
+        <div class="ticker-line"><span>Sdílejte své recepty:</span> Vyberte kategorii, přejeďte přes úroveň a otevřete seznam jídel se stručným popisem.</div>
+        <div class="ticker-line"><span>Komunita chutě:</span> Pokud chcete přispět vlastním receptem, stačí krátké přihlášení (jméno + heslo) proti overspamu.</div>
+        <div class="ticker-line"><span>Sdílejte své recepty:</span> Vyberte kategorii, přejeďte přes úroveň a otevřete seznam jídel se stručným popisem.</div>
+      </div>
+    </div>
+
+    <input class="search-input" id="searchInput" type="search" placeholder="Hledat jídlo nebo surovinu..." />
+
+    <div class="pill-list" id="homeView">
+      <button class="pill-card pill-soups" data-cat="Polévky" type="button">
+        <div class="pill-meta">
+          <span class="pill-sub">Snadné · Domácí · Profi</span>
+          <span class="pill-title">Polévky</span>
+          <span class="pill-count" id="count-Polévky"></span>
+        </div>
+        <div class="pill-icon">🍲</div>
+      </button>
+
+      <button class="pill-card pill-pasta" data-cat="Těstoviny" type="button">
+        <div class="pill-meta">
+          <span class="pill-sub">Snadné · Domácí · Profi</span>
+          <span class="pill-title">Těstoviny</span>
+          <span class="pill-count" id="count-Těstoviny"></span>
+        </div>
+        <div class="pill-icon">🍝</div>
+      </button>
+
+      <button class="pill-card pill-trad" data-cat="Tradiční" type="button">
+        <div class="pill-meta">
+          <span class="pill-sub">Snadné · Domácí · Profi</span>
+          <span class="pill-title">Tradiční</span>
+          <span class="pill-count" id="count-Tradiční"></span>
+        </div>
+        <div class="pill-icon">🥟</div>
+      </button>
+
+      <button class="pill-card pill-sweet" data-cat="Sladké" type="button">
+        <div class="pill-meta">
+          <span class="pill-sub">Snadné · Domácí · Profi</span>
+          <span class="pill-title">Sladké</span>
+          <span class="pill-count" id="count-Sladké"></span>
+        </div>
+        <div class="pill-icon">🍰</div>
+      </button>
+    </div>
+
+    <!-- Stránka 2: Lišta přes celou stránku pro výběr náročnosti -->
+    <div class="screen-view" id="levelScreen">
+      <div class="screen-header">
+        <button class="back-btn" id="backFromLevelsBtn" type="button">← Zpět</button>
+        <div class="screen-title" id="levelScreenTitle">Polévky</div>
+      </div>
+
+      <div class="full-level-stack" id="fullLevelStack">
+        <button class="full-level-card" data-level="Snadné" type="button">
+          <div>
+            <div class="full-level-name">Snadné</div>
+            <div class="full-level-desc">rychlé a nenáročné</div>
+          </div>
+          <span class="full-level-badge" id="badge-Snadné">Otevřít →</span>
+        </button>
+
+        <button class="full-level-card" data-level="Domácí" type="button">
+          <div>
+            <div class="full-level-name">Domácí</div>
+            <div class="full-level-desc">poctivý standard</div>
+          </div>
+          <span class="full-level-badge" id="badge-Domácí">Otevřít →</span>
+        </button>
+
+        <button class="full-level-card" data-level="Profi" type="button">
+          <div>
+            <div class="full-level-name">Profi</div>
+            <div class="full-level-desc">pokročilý recept</div>
+          </div>
+          <span class="full-level-badge" id="badge-Profi">Otevřít →</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stránka 3: Seznam jídel dané úrovně (např. Snadné polévky) + max 10 slov popis -->
+    <div class="screen-view" id="dishesScreen">
+      <div class="screen-header">
+        <button class="back-btn" id="backFromDishesBtn" type="button">← Úrovně</button>
+        <div class="screen-title" id="dishesScreenTitle">Snadné polévky</div>
+      </div>
+      <div id="dishesListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <!-- Stránka 4: Detail konkrétního jídla -->
+    <div class="screen-view" id="recipeDetailScreen">
+      <div class="screen-header">
+        <button class="back-btn" id="backFromDetailBtn" type="button">← Seznam</button>
+        <div class="screen-title" id="recipeDetailHeading">Recept</div>
+      </div>
+      <div id="recipeDetailContainer"></div>
+    </div>
+
+    <!-- Oblíbené -->
+    <div class="screen-view" id="favoritesScreen">
+      <div class="screen-header">
+        <button class="back-btn" id="backFromFavsBtn" type="button">← Domů</button>
+        <div class="screen-title">Oblíbené</div>
+      </div>
+      <div id="favoritesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-btn active" id="navHome" type="button">Kategorie</button>
+      <button class="fab" id="openRecipeModalBtn" type="button" aria-label="Přidat recept">+</button>
+      <button class="nav-btn" id="navFavs" type="button">Oblíbené</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3 style="font-size: 17px; font-weight: 850;">Krátké přihlášení</h3>
+      <p style="font-size: 12px; color: var(--text-muted);">Zadejte jméno a heslo pro vložení receptu bez overspamu.</p>
+      <input id="loginUser" type="text" placeholder="Jméno" />
+      <input id="loginPass" type="password" placeholder="Heslo" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeLoginBtn" type="button">Zrušit</button>
+        <button class="btn-primary" id="submitLoginBtn" type="button">Pokračovat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="recipeModal">
+    <div class="modal">
+      <h3 style="font-size: 17px; font-weight: 850;">Nový recept</h3>
+      <select id="recipeCat">
+        <option value="Polévky">Polévky</option>
+        <option value="Těstoviny">Těstoviny</option>
+        <option value="Tradiční">Tradiční</option>
+        <option value="Sladké">Sladké</option>
+      </select>
+      <select id="recipeLevel">
+        <option value="Snadné">Snadné – rychlé a nenáročné</option>
+        <option value="Domácí">Domácí – poctivý standard</option>
+        <option value="Profi">Profi – pokročilý recept</option>
+      </select>
+      <input id="recipeName" type="text" placeholder="Název jídla" />
+      <input id="recipeShort" type="text" placeholder="Krátký popis (max 10 slov)" />
+      <input id="recipeBasePortions" type="number" min="1" max="20" value="2" placeholder="Základní porce" />
+      <input id="recipeIngredients" type="text" placeholder="Suroviny" />
+      <textarea id="recipeSteps" placeholder="Postup přípravy..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeRecipeBtn" type="button">Zrušit</button>
+        <button class="btn-primary" id="saveRecipeBtn" type="button">Uložit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "chute_v3_data";
+    const USERS_KEY = "chute_v3_users";
+    const FAVS_KEY = "chute_v3_favs";
+
+    function limitWords(text, maxWords = 10) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length <= maxWords) return words.join(" ");
+      return words.slice(0, maxWords).join(" ") + "…";
+    }
+
+    const defaultData = {
+      "Polévky": [
+        {
+          id: "p1",
+          level: "Snadné",
+          name: "Česnečka s krutony",
+          shortDesc: "Voňavá česneková polévka s křupavým pečivem do dvaceti minut.",
+          basePortions: 4,
+          author: "Tomáš",
+          ingredients: "česnek, brambory, vývar, majoránka, sůl, pepř, pečivo",
+          steps: "Brambory uvařte ve vývaru, přidejte utřený česnek a majoránku, podávejte s krutony.",
+          comments: ["Rychlá a poctivá."]
+        },
+        {
+          id: "p2",
+          level: "Snadné",
+          name: "Rychlá rajčatová polévka",
+          shortDesc: "Jemná rajčatová polévka z konzervy s bylinkami na každý den.",
+          basePortions: 3,
+          author: "Klára",
+          ingredients: "drcená rajčata, cibule, vývar, bazalka, olivový olej, sůl",
+          steps: "Cibuli orestujte, zalijte rajčaty a vývarem, povařte a dochuťte bazalkou.",
+          comments: []
+        },
+        {
+          id: "p3",
+          level: "Domácí",
+          name: "Hovězí vývar s nudlemi",
+          shortDesc: "Silný domácí vývar tažený pomalu s kořenovou zeleninou.",
+          basePortions: 6,
+          author: "Babička Marie",
+          ingredients: "hovězí kosti a maso, mrkev, celer, petržel, cibule, nudle",
+          steps: "Vše zalijte studenou vodou a pomalu táhněte 3 hodiny, sceďte a dejte nudle.",
+          comments: ["Klasika."]
+        },
+        {
+          id: "p4",
+          level: "Profi",
+          name: "Dýňový krém s ořechovým olejem",
+          shortDesc: "Hedvábný pečený dýňový krém s praženými ořechy a zázvorem.",
+          basePortions: 4,
+          author: "David",
+          ingredients: "dýně hokaido, šalotka, zázvor, vývar, máslo, lískové ořechy",
+          steps: "Dýni upečte, rozmixujte s vývarem a máslem přes jemné síto a zakápněte olejem.",
+          comments: []
+        }
+      ],
+      "Těstoviny": [
+        {
+          id: "t1",
+          level: "Snadné",
+          name: "Špagety aglio e olio",
+          shortDesc: "Italská klasika s česnekem, olivovým olejem a špetkou chilli.",
+          basePortions: 2,
+          author: "Petr",
+          ingredients: "špagety, olivový olej, česnek, chilli, petrželka, parmezán",
+          steps: "Těstoviny uvařte na skus, česnek a chilli krátce prohřejte na oleji a promíchejte.",
+          comments: ["Hotové hned."]
+        },
+        {
+          id: "t2",
+          level: "Snadné",
+          name: "Těstoviny s tuňákem a citronem",
+          shortDesc: "Svěží rychlé těstoviny s tuňákem, citronovou kůrou a kapary.",
+          basePortions: 2,
+          author: "Eva",
+          ingredients: "penne, tuňák v oleji, citron, kapary, petrželka, pepř",
+          steps: "Uvařené těstoviny smíchejte s tuňákem, citronovou šťávou, kůrou a kapary.",
+          comments: []
+        },
+        {
+          id: "t3",
+          level: "Domácí",
+          name: "Zapečené sýrové těstoviny",
+          shortDesc: "Krémové zapečené těstoviny se směsí sýrů a voňavým tymiánem.",
+          basePortions: 4,
+          author: "Tereza",
+          ingredients: "penne, smetana, eidam, čedar, tymián, máslo",
+          steps: "Těstoviny promíchejte se sýrovou omáčkou a zapékejte dozlatova.",
+          comments: []
+        },
+        {
+          id: "t4",
+          level: "Profi",
+          name: "Tagliatelle s lanýžovým máslem",
+          shortDesc: "Domácí vaječné tagliatelle emulgované s pecorinem a lanýžovým máslem.",
+          basePortions: 3,
+          author: "David",
+          ingredients: "mouka tipo 00, žloutky, pecorino, lanýžové máslo, pepř",
+          steps: "Vyválejte těsto, uvařte tagliatelle a na pánvi spojte se sýrem a máslem.",
+          comments: []
+        }
+      ],
+      "Tradiční": [
+        {
+          id: "tr1",
+          level: "Snadné",
+          name: "Bramboráky s majoránkou",
+          shortDesc: "Křupavé placky ze strouhaných brambor, česneku a majoránky.",
+          basePortions: 3,
+          author: "Katka",
+          ingredients: "brambory, vejce, hladká mouka, česnek, majoránka, sádlo",
+          steps: "Nastrouhané brambory smíchejte s ostatními surovinami a osmahněte dozlatova.",
+          comments: []
+        },
+        {
+          id: "tr2",
+          level: "Domácí",
+          name: "Svíčková na smetaně",
+          shortDesc: "Tradiční hovězí pečínka se smetanovou omáčkou, brusinkami a knedlíkem.",
+          basePortions: 6,
+          author: "Karel",
+          ingredients: "hovězí zadní, kořenová zelenina, cibule, smetana, citron, knedlík",
+          steps: "Maso upečte se zeleninou, omáčku rozmixujte se smetanou a dochuťte.",
+          comments: []
+        },
+        {
+          id: "tr3",
+          level: "Profi",
+          name: "Kachní prsa na červeném víně",
+          shortDesc: "Křupavá kachní prsa s lesklou redukcí z vína a výpeku.",
+          basePortions: 4,
+          author: "David",
+          ingredients: "kachní prsa, červené víno, vývar, šalotka, tymián, máslo",
+          steps: "Vypečte kůži dozlatova, dopečte maso a svařte omáčku z vína a výpeku.",
+          comments: []
+        }
+      ],
+      "Sladké": [
+        {
+          id: "s1",
+          level: "Snadné",
+          name: "Palačinky s tvarohem",
+          shortDesc: "Tenké domácí palačinky plněné jemným tvarohem a skořicí.",
+          basePortions: 4,
+          author: "Lucka",
+          ingredients: "mléko, hladká mouka, vejce, tvaroh, skořice, máslo",
+          steps: "Ušlehejte těsto, osmahněte palačinky a naplňte oslazeným tvarohem.",
+          comments: []
+        },
+        {
+          id: "s2",
+          level: "Domácí",
+          name: "Borůvkové knedlíky",
+          shortDesc: "Nadýchané kynuté knedlíky plněné borůvkami s máslem a tvarohem.",
+          basePortions: 6,
+          author: "Babička Marie",
+          ingredients: "mouka, droždí, mléko, vejce, borůvky, tvaroh, cukr, máslo",
+          steps: "Vykynuté těsto naplňte borůvkami, uvařte ve vodě a podávejte s máslem.",
+          comments: []
+        },
+        {
+          id: "s3",
+          level: "Profi",
+          name: "Karamelový mille-feuille",
+          shortDesc: "Křupavé karamelizované pláty listového těsta s vanilkovým krémem diplomat.",
+          basePortions: 6,
+          author: "Lukáš",
+          ingredients: "listové těsto, mléko, žloutky, vanilka, cukr, šlehačka",
+          steps: "Upečte karamelové pláty, připravte vanilkový krém a před podáváním sestavte.",
+          comments: []
+        }
+      ]
+    };
+
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+    let users = JSON.parse(localStorage.getItem(USERS_KEY)) || {};
+    let favs = JSON.parse(localStorage.getItem(FAVS_KEY)) || [];
+    let currentUser = null;
+    let currentCat = null;
+    let currentLevel = null;
+    let currentRecipeId = null;
+    let portionMultiplier = 1;
+
+    const screens = {
+      home: document.getElementById("homeView"),
+      levels: document.getElementById("levelScreen"),
+      dishes: document.getElementById("dishesScreen"),
+      detail: document.getElementById("recipeDetailScreen"),
+      favs: document.getElementById("favoritesScreen")
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      if (name === "home") {
+        screens.home.style.display = "flex";
+        document.getElementById("navHome").classList.add("active");
+        document.getElementById("navFavs").classList.remove("active");
+      } else {
+        screens.home.style.display = "none";
+        screens[name].classList.add("active");
+        document.getElementById("navHome").classList.toggle("active", name !== "favs");
+        document.getElementById("navFavs").classList.toggle("active", name === "favs");
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(FAVS_KEY, JSON.stringify(favs));
+      updateCounts();
+    }
+
+    function updateCounts() {
+      Object.keys(data).forEach((cat) => {
+        const el = document.getElementById("count-" + cat);
+        if (el) el.textContent = data[cat].length + " receptů";
+      });
+    }
+
+    function updateAuthUI() {
+      document.getElementById("authBtn").textContent = currentUser ? currentUser : "Přihlásit";
+    }
+
+    function openLevelScreen(cat) {
+      currentCat = cat;
+      document.getElementById("levelScreenTitle").textContent = cat;
+      ["Snadné", "Domácí", "Profi"].forEach((lvl) => {
+        const count = data[cat].filter((r) => r.level === lvl).length;
+        document.getElementById("badge-" + lvl).textContent = count + " · Otevřít →";
+      });
+      showScreen("levels");
+    }
+
+    function openDishesScreen(level) {
+      currentLevel = level;
+      document.getElementById("dishesScreenTitle").textContent = `${level} · ${currentCat}`;
+      const container = document.getElementById("dishesListContainer");
+      container.innerHTML = "";
+
+      const list = data[currentCat].filter((r) => r.level === level);
+      if (!list.length) {
+        container.innerHTML = `<div class="clean-dish-card"><div class="clean-dish-short">Zatím zde není žádné jídlo. Přidej ho tlačítkem „+“.</div></div>`;
+      } else {
+        list.forEach((r) => {
+          const isFav = favs.includes(r.id);
+          const card = document.createElement("div");
+          card.className = "clean-dish-card";
+          card.innerHTML = `
+            <div class="clean-dish-row">
+              <span class="clean-dish-name">${r.name}</span>
+              <button type="button" class="fav-btn" title="Oblíbené">${isFav ? "♥" : "♡"}</button>
+            </div>
+            <div class="clean-dish-short">${limitWords(r.shortDesc || r.steps, 10)}</div>
+          `;
+          card.querySelector(".fav-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (favs.includes(r.id)) {
+              favs = favs.filter((id) => id !== r.id);
+            } else {
+              favs.push(r.id);
+            }
+            saveAll();
+            openDishesScreen(level);
+          });
+          card.addEventListener("click", () => openRecipeDetail(r.id));
+          container.appendChild(card);
+        });
+      }
+      showScreen("dishes");
+    }
+
+    function openRecipeDetail(recipeId) {
+      currentRecipeId = recipeId;
+      portionMultiplier = 1;
+      renderRecipeDetail();
+      showScreen("detail");
+    }
+
+    function renderRecipeDetail() {
+      let found = null;
+      Object.values(data).forEach((arr) => {
+        const match = arr.find((x) => x.id === currentRecipeId);
+        if (match) found = match;
+      });
+      if (!found) return;
+
+      document.getElementById("recipeDetailHeading").textContent = found.name;
+      const box = document.getElementById("recipeDetailContainer");
+      const portionsCount = (found.basePortions || 2) * portionMultiplier;
+      const commentsHtml = (found.comments || [])
+        .map((c) => `<div class="comment-item">• ${c}</div>`)
+        .join("");
+
+      box.innerHTML = `
+        <div class="recipe-detail-box">
+          <div style="font-size:11px;font-weight:800;color:var(--accent);">${found.level} · Autor: ${found.author}</div>
+          <div class="recipe-text"><strong>Popis:</strong> ${limitWords(found.shortDesc || found.steps, 10)}</div>
+          <div class="portion-controls">
+            <span style="font-size:12px;font-weight:700;">Porce (${portionsCount}):</span>
+            <button type="button" class="portion-pill ${portionMultiplier === 1 ? "active" : ""}" data-mult="1">1×</button>
+            <button type="button" class="portion-pill ${portionMultiplier === 2 ? "active" : ""}" data-mult="2">2×</button>
+            <button type="button" class="portion-pill ${portionMultiplier === 4 ? "active" : ""}" data-mult="4">4×</button>
+          </div>
+          <div class="recipe-text"><strong>Suroviny (${portionMultiplier}×):</strong> ${found.ingredients}</div>
+          <div class="recipe-text"><strong>Postup:</strong> ${found.steps}</div>
+          <div class="comments-box">
+            ${commentsHtml}
+            <div class="comment-row">
+              <input type="text" id="detailCommentInput" placeholder="Přidat komentář..." />
+              <button type="button" id="detailCommentBtn">Poslat</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll(".portion-pill").forEach((pBtn) => {
+        pBtn.addEventListener("click", () => {
+          portionMultiplier = Number(pBtn.dataset.mult);
+          renderRecipeDetail();
+        });
+      });
+
+      box.querySelector("#detailCommentBtn").addEventListener("click", () => {
+        const inp = box.querySelector("#detailCommentInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        found.comments = found.comments || [];
+        found.comments.push(currentUser ? `${currentUser}: ${val}` : val);
+        saveAll();
+        renderRecipeDetail();
+      });
+    }
+
+    function openFavorites() {
+      const container = document.getElementById("favoritesContainer");
+      container.innerHTML = "";
+      const allRecipes = Object.values(data).flat().filter((r) => favs.includes(r.id));
+      if (!allRecipes.length) {
+        container.innerHTML = `<div class="clean-dish-card"><div class="clean-dish-short">Zatím nemáš žádná oblíbená jídla.</div></div>`;
+      } else {
+        allRecipes.forEach((r) => {
+          const card = document.createElement("div");
+          card.className = "clean-dish-card";
+          card.innerHTML = `
+            <div class="clean-dish-row">
+              <span class="clean-dish-name">${r.name}</span>
+              <span style="font-size:11px;font-weight:700;color:var(--accent);">${r.level}</span>
+            </div>
+            <div class="clean-dish-short">${limitWords(r.shortDesc || r.steps, 10)}</div>
+          `;
+          card.addEventListener("click", () => openRecipeDetail(r.id));
+          container.appendChild(card);
+        });
+      }
+      showScreen("favs");
+    }
+
+    // Vyhledávání v reálném čase
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        showScreen("home");
+        return;
+      }
+      const matches = Object.values(data)
+        .flat()
+        .filter(
+          (r) =>
+            r.name.toLowerCase().includes(q) ||
+            (r.shortDesc || "").toLowerCase().includes(q) ||
+            (r.ingredients || "").toLowerCase().includes(q)
+        );
+      document.getElementById("dishesScreenTitle").textContent = `Hledání: "${e.target.value.trim()}"`;
+      const container = document.getElementById("dishesListContainer");
+      container.innerHTML = "";
+      if (!matches.length) {
+        container.innerHTML = `<div class="clean-dish-card"><div class="clean-dish-short">Nic nenalezeno.</div></div>`;
+      } else {
+        matches.forEach((r) => {
+          const card = document.createElement("div");
+          card.className = "clean-dish-card";
+          card.innerHTML = `
+            <div class="clean-dish-row">
+              <span class="clean-dish-name">${r.name}</span>
+              <span style="font-size:11px;font-weight:700;color:var(--accent);">${r.level}</span>
+            </div>
+            <div class="clean-dish-short">${limitWords(r.shortDesc || r.steps, 10)}</div>
+          `;
+          card.addEventListener("click", () => openRecipeDetail(r.id));
+          container.appendChild(card);
+        });
+      }
+      showScreen("dishes");
+    });
+
+    // Přejetí myší/prstem přes lištu úrovní
+    const levelStack = document.getElementById("fullLevelStack");
+    let dragStartY = null;
+    levelStack.addEventListener("pointerdown", (e) => {
+      dragStartY = e.clientY;
+    });
+    levelStack.addEventListener("pointerup", (e) => {
+      if (dragStartY === null) return;
+      const dy = e.clientY - dragStartY;
+      dragStartY = null;
+      if (Math.abs(dy) > 35) {
+        const order = ["Snadné", "Domácí", "Profi"];
+        const nextLevel = dy > 0 ? order[2] : order[0];
+        openDishesScreen(nextLevel);
+      }
+    });
+
+    document.querySelectorAll(".full-level-card").forEach((card) => {
+      card.addEventListener("pointerenter", () => card.classList.add("hovered"));
+      card.addEventListener("pointerleave", () => card.classList.remove("hovered"));
+      card.addEventListener("click", () => openDishesScreen(card.dataset.level));
+    });
+
+    document.querySelectorAll(".pill-card").forEach((btn) => {
+      btn.addEventListener("click", () => openLevelScreen(btn.dataset.cat));
+    });
+
+    document.getElementById("backFromLevelsBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("backFromDishesBtn").addEventListener("click", () => showScreen("levels"));
+    document.getElementById("backFromDetailBtn").addEventListener("click", () => showScreen("dishes"));
+    document.getElementById("backFromFavsBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("navHome").addEventListener("click", () => showScreen("home"));
+    document.getElementById("navFavs").addEventListener("click", openFavorites);
+
+    document.getElementById("themeToggle").addEventListener("click", (e) => {
+      document.body.classList.toggle("dark");
+      e.target.textContent = document.body.classList.contains("dark") ? "Světlý" : "Tmavý";
+    });
+
+    const loginModal = document.getElementById("loginModal");
+    const recipeModal = document.getElementById("recipeModal");
+
+    document.getElementById("authBtn").addEventListener("click", () => {
+      if (currentUser) {
+        currentUser = null;
+        updateAuthUI();
+      } else {
+        loginModal.classList.add("open");
+      }
+    });
+
+    document.getElementById("openRecipeModalBtn").addEventListener("click", () => {
+      if (!currentUser) {
+        loginModal.classList.add("open");
+      } else {
+        recipeModal.classList.add("open");
+      }
+    });
+
+    document.getElementById("closeLoginBtn").addEventListener("click", () => loginModal.classList.remove("open"));
+    document.getElementById("closeRecipeBtn").addEventListener("click", () => recipeModal.classList.remove("open"));
+
+    document.getElementById("submitLoginBtn").addEventListener("click", () => {
+      const name = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      if (!name || !pass) return;
+      if (users[name] && users[name] !== pass) {
+        alert("Špatné heslo pro toto jméno.");
+        return;
+      }
+      users[name] = pass;
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      currentUser = name;
+      updateAuthUI();
+      document.getElementById("loginPass").value = "";
+      loginModal.classList.remove("open");
+      recipeModal.classList.add("open");
+    });
+
+    document.getElementById("saveRecipeBtn").addEventListener("click", () => {
+      if (!currentUser) return;
+      const cat = document.getElementById("recipeCat").value;
+      const level = document.getElementById("recipeLevel").value;
+      const name = document.getElementById("recipeName").value.trim();
+      const shortDesc = limitWords(document.getElementById("recipeShort").value.trim(), 10) || "Domácí recept od člena komunity.";
+      const basePortions = parseInt(document.getElementById("recipeBasePortions").value, 10) || 2;
+      const ingredients = document.getElementById("recipeIngredients").value.trim();
+      const steps = document.getElementById("recipeSteps").value.trim();
+      if (!name || !ingredients || !steps) return;
+
+      data[cat].unshift({
+        id: "r_" + Date.now(),
+        level,
+        name,
+        shortDesc,
+        basePortions,
+        author: currentUser,
+        ingredients,
+        steps,
+        comments: []
+      });
+      saveAll();
+
+      document.getElementById("recipeName").value = "";
+      document.getElementById("recipeShort").value = "";
+      document.getElementById("recipeIngredients").value = "";
+      document.getElementById("recipeSteps").value = "";
+      recipeModal.classList.remove("open");
+
+      if (currentCat === cat && currentLevel === level) {
+        openDishesScreen(level);
+      }
+    });
+
+    updateCounts();
+    updateAuthUI();
+  </script>
+</body>
+</html>
