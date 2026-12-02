@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 10:11:51",
+  "updated_at": "2026-12-02 10:21:07",
   "ingredients": {
     "česnek": [
       {
@@ -9,16 +9,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cesnek",
         "source_page": "https://www.kupi.cz/sleva/cesnek",
-        "fetched_at": "2026-12-02 10:11:11"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 9.9,
-        "unit": "0.1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/cesnek",
-        "source_page": "https://www.kupi.cz/sleva/cesnek",
-        "fetched_at": "2026-12-02 10:11:11"
+        "fetched_at": "2026-12-02 10:20:29"
       },
       {
         "shop": "Supermarket",
@@ -27,7 +18,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cesnek",
         "source_page": "https://www.kupi.cz/sleva/cesnek",
-        "fetched_at": "2026-12-02 10:11:11"
+        "fetched_at": "2026-12-02 10:20:29"
       },
       {
         "shop": "Supermarket",
@@ -36,7 +27,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
         "source_page": "https://www.kupi.cz/sleva/cesnek",
-        "fetched_at": "2026-12-02 10:11:11"
+        "fetched_at": "2026-12-02 10:20:29"
       }
     ],
     "brambory": [
@@ -47,16 +38,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/brambory-cervene",
         "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 16.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/brambory",
-        "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       },
       {
         "shop": "Supermarket",
@@ -65,7 +47,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/brambory",
         "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       },
       {
         "shop": "BILLA",
@@ -74,16 +56,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/brambory-konzumni-pozdni-ceska-farma",
         "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 34.9,
-        "unit": "2 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/brambory",
-        "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       },
       {
         "shop": "Supermarket",
@@ -92,7 +65,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/brambory",
         "source_page": "https://www.kupi.cz/slevy/brambory",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
+      },
+      {
+        "shop": "Albert",
+        "price": 52.9,
+        "unit": "1000 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/bramborove-hranolky-menu-inspirace-albert",
+        "source_page": "https://www.kupi.cz/slevy/brambory",
+        "fetched_at": "2026-12-02 10:20:30"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 52.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/brambory",
+        "source_page": "https://www.kupi.cz/slevy/brambory",
+        "fetched_at": "2026-12-02 10:20:30"
       }
     ],
     "vývar": [
@@ -103,7 +94,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vyvar",
         "source_page": "https://www.kupi.cz/sleva/vyvar",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       },
       {
         "shop": "Supermarket",
@@ -112,7 +103,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vyvar",
         "source_page": "https://www.kupi.cz/sleva/vyvar",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       },
       {
         "shop": "Albert",
@@ -121,16 +112,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/polevka-kremova-tomatova-albert-fresh-bistro",
         "source_page": "https://www.kupi.cz/sleva/vyvar",
-        "fetched_at": "2026-12-02 10:11:12"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 56.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/vyvar",
-        "source_page": "https://www.kupi.cz/sleva/vyvar",
-        "fetched_at": "2026-12-02 10:11:12"
+        "fetched_at": "2026-12-02 10:20:30"
       }
     ],
     "majoránka": [],
@@ -142,16 +124,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/rohlik",
         "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 1.9,
-        "unit": "56 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/pecivo",
-        "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       },
       {
         "shop": "Supermarket",
@@ -160,7 +133,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/pecivo",
         "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       },
       {
         "shop": "Penny",
@@ -169,16 +142,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kaiserka",
         "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 2.5,
-        "unit": "55 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/pecivo",
-        "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       },
       {
         "shop": "Supermarket",
@@ -187,7 +151,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/pecivo",
         "source_page": "https://www.kupi.cz/slevy/pecivo",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
+      },
+      {
+        "shop": "Penny",
+        "price": 4.5,
+        "unit": "70 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/penny-market",
+        "source_page": "https://www.kupi.cz/slevy/pecivo",
+        "fetched_at": "2026-12-02 10:20:32"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 4.5,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/pecivo",
+        "source_page": "https://www.kupi.cz/slevy/pecivo",
+        "fetched_at": "2026-12-02 10:20:32"
       }
     ],
     "drcená rajčata": [
@@ -198,7 +180,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/drcena-rajcata",
         "source_page": "https://www.kupi.cz/sleva/drcena-rajcata",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       },
       {
         "shop": "Supermarket",
@@ -207,7 +189,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/drcena-rajcata",
         "source_page": "https://www.kupi.cz/sleva/drcena-rajcata",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       },
       {
         "shop": "Supermarket",
@@ -216,7 +198,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kecup-heinz",
         "source_page": "https://www.kupi.cz/sleva/drcena-rajcata",
-        "fetched_at": "2026-12-02 10:11:15"
+        "fetched_at": "2026-12-02 10:20:32"
       }
     ],
     "cibule": [
@@ -227,7 +209,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cesnek",
         "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       },
       {
         "shop": "Kaufland",
@@ -236,16 +218,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
         "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 11.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       },
       {
         "shop": "Supermarket",
@@ -254,7 +227,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
         "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       },
       {
         "shop": "Penny",
@@ -263,16 +236,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/penny-market",
         "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       },
       {
         "shop": "Supermarket",
         "price": 12.9,
-        "unit": "1 kg",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
         "source_page": "https://www.kupi.cz/sleva/cibule-kuchynska-zluta",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       }
     ],
     "bazalka": [
@@ -283,7 +256,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/petrzelova-nat",
         "source_page": "https://www.kupi.cz/sleva/bazalka-cerstva",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       },
       {
         "shop": "Supermarket",
@@ -292,7 +265,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/bazalka-cerstva",
         "source_page": "https://www.kupi.cz/sleva/bazalka-cerstva",
-        "fetched_at": "2026-12-02 10:11:16"
+        "fetched_at": "2026-12-02 10:20:33"
       }
     ],
     "olivový olej": [
@@ -303,7 +276,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/olivovy-olej-extra-panensky-exclusive-kaiser-franz-josef",
         "source_page": "https://www.kupi.cz/sleva/olivovy-olej",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:34"
       },
       {
         "shop": "Supermarket",
@@ -312,7 +285,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/olivovy-olej",
         "source_page": "https://www.kupi.cz/sleva/olivovy-olej",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:34"
       },
       {
         "shop": "Supermarket",
@@ -321,7 +294,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/olivovy-olej",
         "source_page": "https://www.kupi.cz/sleva/olivovy-olej",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:34"
       },
       {
         "shop": "Supermarket",
@@ -330,7 +303,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/olivovy-olej",
         "source_page": "https://www.kupi.cz/sleva/olivovy-olej",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:34"
       }
     ],
     "hovězí maso": [
@@ -341,16 +314,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/hovezi-steak-rump-steak-k-mistri-od-fochu-z-modletic",
         "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 49.9,
-        "unit": "0.1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/hovezi-maso",
-        "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:36"
       },
       {
         "shop": "Supermarket",
@@ -359,16 +323,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/hovezi-maso",
         "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
-      },
-      {
-        "shop": "Albert",
-        "price": 49.9,
-        "unit": "0.1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/teleci-rizky-moje-maso",
-        "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:36"
       },
       {
         "shop": "BILLA",
@@ -377,19 +332,64 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/hovezi-carpaccio",
         "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:36"
       },
       {
         "shop": "Supermarket",
         "price": 69.9,
-        "unit": "100 g",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/hovezi-maso",
         "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
-        "fetched_at": "2026-12-02 10:11:17"
+        "fetched_at": "2026-12-02 10:20:36"
+      },
+      {
+        "shop": "BILLA",
+        "price": 99.9,
+        "unit": "0.1 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/hovezi-steak-ze-svickove-billa-premium",
+        "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
+        "fetched_at": "2026-12-02 10:20:36"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 99.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/hovezi-maso",
+        "source_page": "https://www.kupi.cz/slevy/hovezi-maso",
+        "fetched_at": "2026-12-02 10:20:36"
       }
     ],
     "mrkev": [
+      {
+        "shop": "Supermarket",
+        "price": 29.9,
+        "unit": "350 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/trefa",
+        "source_page": "https://www.kupi.cz/hledej?f=mrkev",
+        "fetched_at": "2026-12-02 10:20:37"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 29.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=mrkev",
+        "source_page": "https://www.kupi.cz/hledej?f=mrkev",
+        "fetched_at": "2026-12-02 10:20:37"
+      },
+      {
+        "shop": "Albert",
+        "price": 39.9,
+        "unit": "0.75 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/albert",
+        "source_page": "https://www.kupi.cz/hledej?f=mrkev",
+        "fetched_at": "2026-12-02 10:20:37"
+      },
       {
         "shop": "Supermarket",
         "price": 39.9,
@@ -397,7 +397,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/mrkev-bio-natures-promise",
         "source_page": "https://www.kupi.cz/sleva/mrkev",
-        "fetched_at": "2026-12-02 10:11:18"
+        "fetched_at": "2026-12-02 10:20:37"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 46.9,
+        "unit": "350 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/mrkev-mini-mrazena-nowaco",
+        "source_page": "https://www.kupi.cz/hledej?f=mrkev",
+        "fetched_at": "2026-12-02 10:20:37"
+      },
+      {
+        "shop": "Albert",
+        "price": 49.9,
+        "unit": "0.75 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/mrkev-bio-natures-promise",
+        "source_page": "https://www.kupi.cz/hledej?f=mrkev",
+        "fetched_at": "2026-12-02 10:20:37"
       }
     ],
     "celer": [
@@ -408,16 +426,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/albert",
         "source_page": "https://www.kupi.cz/hledej?f=celer",
-        "fetched_at": "2026-12-02 10:11:19"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 14.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=celer",
-        "source_page": "https://www.kupi.cz/hledej?f=celer",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       },
       {
         "shop": "Supermarket",
@@ -426,7 +435,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=celer",
         "source_page": "https://www.kupi.cz/hledej?f=celer",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       },
       {
         "shop": "Albert",
@@ -435,16 +444,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/celerova-pomazanka-gronska",
         "source_page": "https://www.kupi.cz/hledej?f=celer",
-        "fetched_at": "2026-12-02 10:11:19"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 18.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/celerova-pomazanka-gronska",
-        "source_page": "https://www.kupi.cz/hledej?f=celer",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       }
     ],
     "petržel": [
@@ -455,7 +455,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/petrzel",
         "source_page": "https://www.kupi.cz/sleva/petrzel",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       },
       {
         "shop": "Supermarket",
@@ -464,7 +464,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/petrzel",
         "source_page": "https://www.kupi.cz/sleva/petrzel",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       },
       {
         "shop": "Supermarket",
@@ -473,7 +473,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/polevkova-zelenina",
         "source_page": "https://www.kupi.cz/sleva/petrzel",
-        "fetched_at": "2026-12-02 10:11:19"
+        "fetched_at": "2026-12-02 10:20:38"
       }
     ],
     "nudle": [
@@ -484,16 +484,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/restovane-nudle",
         "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 8.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/restovane-nudle",
-        "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
+        "fetched_at": "2026-12-02 10:20:39"
       },
       {
         "shop": "Supermarket",
@@ -502,34 +493,43 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/restovane-nudle",
         "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
-      },
-      {
-        "shop": "BILLA",
-        "price": 44.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/restovane-nudle",
-        "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
+        "fetched_at": "2026-12-02 10:20:39"
       },
       {
         "shop": "Supermarket",
-        "price": 44.9,
+        "price": 19.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/restovane-nudle",
         "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
+        "fetched_at": "2026-12-02 10:20:39"
       },
       {
-        "shop": "BILLA",
-        "price": 64.9,
+        "shop": "Supermarket",
+        "price": 39.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/restovane-nudle",
         "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
-        "fetched_at": "2026-12-02 10:11:20"
+        "fetched_at": "2026-12-02 10:20:39"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 69.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/restovane-nudle",
+        "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
+        "fetched_at": "2026-12-02 10:20:39"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 79.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/cordon-bleu-s-varenymi-bramborami-apetit",
+        "source_page": "https://www.kupi.cz/sleva/restovane-nudle",
+        "fetched_at": "2026-12-02 10:20:39"
       }
     ],
     "dýně hokaido": [
@@ -540,25 +540,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/dyne-hokkaido",
         "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 24.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
-      },
-      {
-        "shop": "Albert",
-        "price": 34.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/zeli-spicate-bile",
-        "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
+        "fetched_at": "2026-12-02 10:20:40"
       },
       {
         "shop": "Supermarket",
@@ -567,25 +549,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/dyne-hokkaido",
         "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
+        "fetched_at": "2026-12-02 10:20:40"
       },
       {
         "shop": "Albert",
         "price": 49.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/dyne-hokkaido",
+        "url": "https://www.kupi.cz/sleva/mix-zeleninovy-menu-inspirace-albert",
         "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 49.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "source_page": "https://www.kupi.cz/sleva/dyne-hokkaido",
-        "fetched_at": "2026-12-02 10:11:21"
+        "fetched_at": "2026-12-02 10:20:40"
       }
     ],
     "šalotka": [],
@@ -597,7 +570,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/petrzelova-nat",
         "source_page": "https://www.kupi.cz/sleva/zazvor-cerstvy",
-        "fetched_at": "2026-12-02 10:11:22"
+        "fetched_at": "2026-12-02 10:20:41"
       },
       {
         "shop": "Kaufland",
@@ -606,16 +579,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/zazvor-cerstvy",
         "source_page": "https://www.kupi.cz/sleva/zazvor-cerstvy",
-        "fetched_at": "2026-12-02 10:11:22"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 79.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/zazvor-cerstvy",
-        "source_page": "https://www.kupi.cz/sleva/zazvor-cerstvy",
-        "fetched_at": "2026-12-02 10:11:22"
+        "fetched_at": "2026-12-02 10:20:41"
       },
       {
         "shop": "Supermarket",
@@ -624,7 +588,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/zazvor-cerstvy",
         "source_page": "https://www.kupi.cz/sleva/zazvor-cerstvy",
-        "fetched_at": "2026-12-02 10:11:22"
+        "fetched_at": "2026-12-02 10:20:41"
       }
     ],
     "máslo": [
@@ -635,7 +599,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/maslo",
         "source_page": "https://www.kupi.cz/sleva/maslo",
-        "fetched_at": "2026-12-02 10:11:23"
+        "fetched_at": "2026-12-02 10:20:42"
       },
       {
         "shop": "Supermarket",
@@ -644,7 +608,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/maslo",
         "source_page": "https://www.kupi.cz/sleva/maslo",
-        "fetched_at": "2026-12-02 10:11:23"
+        "fetched_at": "2026-12-02 10:20:42"
       },
       {
         "shop": "Supermarket",
@@ -653,10 +617,19 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/maslo-jihoceske-madeta",
         "source_page": "https://www.kupi.cz/sleva/maslo",
-        "fetched_at": "2026-12-02 10:11:23"
+        "fetched_at": "2026-12-02 10:20:42"
       }
     ],
     "lískové ořechy": [
+      {
+        "shop": "TERNO",
+        "price": 44.9,
+        "unit": "100 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/terno",
+        "source_page": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "fetched_at": "2026-12-02 10:20:43"
+      },
       {
         "shop": "Supermarket",
         "price": 44.9,
@@ -664,16 +637,43 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/liskove-orechy-dle-gusta",
         "source_page": "https://www.kupi.cz/sleva/liskove-orechy",
-        "fetched_at": "2026-12-02 10:11:23"
+        "fetched_at": "2026-12-02 10:20:42"
+      },
+      {
+        "shop": "TERNO",
+        "price": 49.9,
+        "unit": "100 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/liskove-orechy-dle-gusta",
+        "source_page": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "fetched_at": "2026-12-02 10:20:43"
+      },
+      {
+        "shop": "Albert",
+        "price": 54.9,
+        "unit": "100 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/liskove-orechy-emma",
+        "source_page": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "fetched_at": "2026-12-02 10:20:43"
+      },
+      {
+        "shop": "BILLA",
+        "price": 74.9,
+        "unit": "200 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/liskove-orechy-nice-bites",
+        "source_page": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "fetched_at": "2026-12-02 10:20:43"
       },
       {
         "shop": "Supermarket",
-        "price": 129.9,
+        "price": 74.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/liskove-orechy",
-        "source_page": "https://www.kupi.cz/sleva/liskove-orechy",
-        "fetched_at": "2026-12-02 10:11:23"
+        "url": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "source_page": "https://www.kupi.cz/hledej?f=l%C3%ADskov%C3%A9%20o%C5%99echy",
+        "fetched_at": "2026-12-02 10:20:43"
       }
     ],
     "špagety": [
@@ -684,16 +684,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/albert",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 15.9,
-        "unit": "23 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
+        "fetched_at": "2026-12-02 10:20:44"
       },
       {
         "shop": "Supermarket",
@@ -702,7 +693,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
+        "fetched_at": "2026-12-02 10:20:44"
       },
       {
         "shop": "Albert",
@@ -711,16 +702,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/koreni-spagety-vitana",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 25.23,
-        "unit": "23 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/koreni-spagety-vitana",
-        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
+        "fetched_at": "2026-12-02 10:20:44"
       },
       {
         "shop": "BILLA",
@@ -729,7 +711,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/billa",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
-        "fetched_at": "2026-12-02 10:11:24"
+        "fetched_at": "2026-12-02 10:20:44"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 89.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
+        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
+        "fetched_at": "2026-12-02 10:20:44"
+      },
+      {
+        "shop": "BILLA",
+        "price": 99.9,
+        "unit": "350 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/bolonske-spagety-ready-billa",
+        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1pagety",
+        "fetched_at": "2026-12-02 10:20:44"
       }
     ],
     "chilli": [
@@ -740,16 +740,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/chilli-con-carne-speise-zeit-konzerva",
         "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 22.9,
-        "unit": "800 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=chilli",
-        "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
+        "fetched_at": "2026-12-02 10:20:45"
       },
       {
         "shop": "Supermarket",
@@ -758,7 +749,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=chilli",
         "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
+        "fetched_at": "2026-12-02 10:20:45"
       },
       {
         "shop": "Kaufland",
@@ -767,16 +758,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
         "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 36.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=chilli",
-        "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
+        "fetched_at": "2026-12-02 10:20:45"
       },
       {
         "shop": "Supermarket",
@@ -785,7 +767,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=chilli",
         "source_page": "https://www.kupi.cz/hledej?f=chilli",
-        "fetched_at": "2026-12-02 10:11:25"
+        "fetched_at": "2026-12-02 10:20:45"
+      },
+      {
+        "shop": "Globus",
+        "price": 39.9,
+        "unit": "120 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/globus",
+        "source_page": "https://www.kupi.cz/hledej?f=chilli",
+        "fetched_at": "2026-12-02 10:20:45"
+      },
+      {
+        "shop": "Penny",
+        "price": 39.9,
+        "unit": "250 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/nugety-s-chilli-mrazene-street-food-penny",
+        "source_page": "https://www.kupi.cz/hledej?f=chilli",
+        "fetched_at": "2026-12-02 10:20:45"
       }
     ],
     "petrželka": [],
@@ -797,16 +797,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/salam-svatecni-s-parmezanem",
         "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 29.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
+        "fetched_at": "2026-12-02 10:20:47"
       },
       {
         "shop": "Supermarket",
@@ -815,7 +806,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
         "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
+        "fetched_at": "2026-12-02 10:20:47"
       },
       {
         "shop": "Albert",
@@ -824,16 +815,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/salamek-s-parmezanem-albert-excellent",
         "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 39.9,
-        "unit": "75 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
+        "fetched_at": "2026-12-02 10:20:47"
       },
       {
         "shop": "Supermarket",
@@ -842,7 +824,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
         "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
-        "fetched_at": "2026-12-02 10:11:26"
+        "fetched_at": "2026-12-02 10:20:47"
+      },
+      {
+        "shop": "Albert",
+        "price": 79.0,
+        "unit": "60 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/tapas-lanyzovy-salam-s-parmezanem-albert-excellent",
+        "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
+        "fetched_at": "2026-12-02 10:20:47"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 79.0,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
+        "source_page": "https://www.kupi.cz/hledej?f=parmez%C3%A1n",
+        "fetched_at": "2026-12-02 10:20:47"
       }
     ],
     "penne": [
@@ -853,16 +853,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/penne-s-lilkem-a-rajcaty-mrazene-bonduelle",
         "source_page": "https://www.kupi.cz/hledej?f=penne",
-        "fetched_at": "2026-12-02 10:11:28"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 79.9,
-        "unit": "550 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=penne",
-        "source_page": "https://www.kupi.cz/hledej?f=penne",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       },
       {
         "shop": "Supermarket",
@@ -871,7 +862,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=penne",
         "source_page": "https://www.kupi.cz/hledej?f=penne",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       }
     ],
     "tuňák": [
@@ -882,7 +873,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/tunak",
         "source_page": "https://www.kupi.cz/sleva/tunak",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       },
       {
         "shop": "Supermarket",
@@ -891,7 +882,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/pstruh-lososovity-cerstvy-filet",
         "source_page": "https://www.kupi.cz/sleva/tunak",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       },
       {
         "shop": "Supermarket",
@@ -900,7 +891,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/tunak",
         "source_page": "https://www.kupi.cz/sleva/tunak",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       },
       {
         "shop": "Supermarket",
@@ -909,7 +900,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/tunak",
         "source_page": "https://www.kupi.cz/sleva/tunak",
-        "fetched_at": "2026-12-02 10:11:28"
+        "fetched_at": "2026-12-02 10:20:48"
       }
     ],
     "citron": [
@@ -920,25 +911,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/jip",
         "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 15.9,
-        "unit": "0.5 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=citron",
-        "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 15.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=citron",
-        "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
+        "fetched_at": "2026-12-02 10:20:49"
       },
       {
         "shop": "TERNO",
@@ -947,16 +920,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/terno",
         "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
+        "fetched_at": "2026-12-02 10:20:49"
       },
       {
         "shop": "Supermarket",
         "price": 15.9,
-        "unit": "14 g",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=citron",
         "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
+        "fetched_at": "2026-12-02 10:20:49"
       },
       {
         "shop": "TERNO",
@@ -965,7 +938,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/citronove-rezy",
         "source_page": "https://www.kupi.cz/hledej?f=citron",
-        "fetched_at": "2026-12-02 10:11:29"
+        "fetched_at": "2026-12-02 10:20:49"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 18.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=citron",
+        "source_page": "https://www.kupi.cz/hledej?f=citron",
+        "fetched_at": "2026-12-02 10:20:49"
+      },
+      {
+        "shop": "Lidl",
+        "price": 19.9,
+        "unit": "25 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/citronova-kura-belbake",
+        "source_page": "https://www.kupi.cz/hledej?f=citron",
+        "fetched_at": "2026-12-02 10:20:49"
       }
     ],
     "kapary": [
@@ -974,36 +965,36 @@
         "price": 18.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/fazole-bile-v-rajcatove-omacce-essa-konzerva",
+        "url": "https://www.kupi.cz/sleva/kapary-v-nalevu",
         "source_page": "https://www.kupi.cz/sleva/kapary-v-nalevu",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 19.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/kapary-v-nalevu",
+        "source_page": "https://www.kupi.cz/sleva/kapary-v-nalevu",
+        "fetched_at": "2026-12-02 10:20:50"
       },
       {
         "shop": "Supermarket",
         "price": 27.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/kapary-v-nalevu",
+        "url": "https://www.kupi.cz/sleva/fazole-giana",
         "source_page": "https://www.kupi.cz/sleva/kapary-v-nalevu",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
       },
       {
         "shop": "Supermarket",
-        "price": 42.9,
+        "price": 39.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kapary-v-nalevu",
         "source_page": "https://www.kupi.cz/sleva/kapary-v-nalevu",
-        "fetched_at": "2026-12-02 10:11:30"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 46.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/kapary-v-nalevu",
-        "source_page": "https://www.kupi.cz/sleva/kapary-v-nalevu",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
       }
     ],
     "smetana": [
@@ -1014,16 +1005,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/lidl",
         "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 10.9,
-        "unit": "200 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=smetana",
-        "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
       },
       {
         "shop": "Supermarket",
@@ -1032,7 +1014,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=smetana",
         "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
       },
       {
         "shop": "BILLA",
@@ -1041,25 +1023,34 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/jip",
         "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
-      },
-      {
-        "shop": "JIP",
-        "price": 11.9,
-        "unit": "200 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/letaky/jip",
-        "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
       },
       {
         "shop": "Supermarket",
         "price": 11.9,
-        "unit": "200 g",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=smetana",
         "source_page": "https://www.kupi.cz/hledej?f=smetana",
-        "fetched_at": "2026-12-02 10:11:30"
+        "fetched_at": "2026-12-02 10:20:50"
+      },
+      {
+        "shop": "BILLA",
+        "price": 14.9,
+        "unit": "200 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/billa",
+        "source_page": "https://www.kupi.cz/hledej?f=smetana",
+        "fetched_at": "2026-12-02 10:20:50"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 14.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=smetana",
+        "source_page": "https://www.kupi.cz/hledej?f=smetana",
+        "fetched_at": "2026-12-02 10:20:50"
       }
     ],
     "eidam": [
@@ -1070,16 +1061,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/tesco",
         "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 11.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=eidam",
-        "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
+        "fetched_at": "2026-12-02 10:20:52"
       },
       {
         "shop": "Supermarket",
@@ -1088,7 +1070,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=eidam",
         "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
+        "fetched_at": "2026-12-02 10:20:52"
       },
       {
         "shop": "Penny",
@@ -1097,16 +1079,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/penny-market",
         "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 12.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=eidam",
-        "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
+        "fetched_at": "2026-12-02 10:20:52"
       },
       {
         "shop": "Supermarket",
@@ -1115,7 +1088,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=eidam",
         "source_page": "https://www.kupi.cz/hledej?f=eidam",
-        "fetched_at": "2026-12-02 10:11:31"
+        "fetched_at": "2026-12-02 10:20:52"
+      },
+      {
+        "shop": "TERNO",
+        "price": 13.9,
+        "unit": "100 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/terno",
+        "source_page": "https://www.kupi.cz/hledej?f=eidam",
+        "fetched_at": "2026-12-02 10:20:52"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 13.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=eidam",
+        "source_page": "https://www.kupi.cz/hledej?f=eidam",
+        "fetched_at": "2026-12-02 10:20:52"
       }
     ],
     "čedar": [],
@@ -1128,16 +1119,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/mouka-karlova-koruna",
         "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 9.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/mouka",
-        "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
+        "fetched_at": "2026-12-02 10:20:53"
       },
       {
         "shop": "Supermarket",
@@ -1146,16 +1128,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/mouka",
         "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
-      },
-      {
-        "shop": "JIP",
-        "price": 9.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/mouka-kvalitne-vyhodne",
-        "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
+        "fetched_at": "2026-12-02 10:20:53"
       },
       {
         "shop": "Albert",
@@ -1164,16 +1137,34 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/mouka-ramill",
         "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
+        "fetched_at": "2026-12-02 10:20:53"
       },
       {
         "shop": "Supermarket",
         "price": 11.9,
-        "unit": "1 kg",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/mouka",
         "source_page": "https://www.kupi.cz/slevy/mouka",
-        "fetched_at": "2026-12-02 10:11:35"
+        "fetched_at": "2026-12-02 10:20:53"
+      },
+      {
+        "shop": "Tesco",
+        "price": 12.9,
+        "unit": "1 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/mouka-predmericka-mlyny-j-vozenilek",
+        "source_page": "https://www.kupi.cz/slevy/mouka",
+        "fetched_at": "2026-12-02 10:20:53"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 12.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/mouka",
+        "source_page": "https://www.kupi.cz/slevy/mouka",
+        "fetched_at": "2026-12-02 10:20:53"
       }
     ],
     "žloutky": [],
@@ -1185,16 +1176,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/syr-pecorino-romano-dop-35-albert-excellent",
         "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 54.9,
-        "unit": "100 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=pecorino",
-        "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Supermarket",
@@ -1203,7 +1185,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=pecorino",
         "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Makro",
@@ -1212,16 +1194,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/abruzzo-pecorino-spumante-doc-trabocco",
         "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 301.29,
-        "unit": "0.75 l",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=pecorino",
-        "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Supermarket",
@@ -1230,7 +1203,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=pecorino",
         "source_page": "https://www.kupi.cz/hledej?f=pecorino",
-        "fetched_at": "2026-12-02 10:11:36"
+        "fetched_at": "2026-12-02 10:20:55"
       }
     ],
     "vejce": [
@@ -1241,7 +1214,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vejce",
         "source_page": "https://www.kupi.cz/sleva/vejce",
-        "fetched_at": "2026-12-02 10:11:37"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Supermarket",
@@ -1250,7 +1223,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vejce",
         "source_page": "https://www.kupi.cz/sleva/vejce",
-        "fetched_at": "2026-12-02 10:11:37"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Supermarket",
@@ -1259,7 +1232,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vejce",
         "source_page": "https://www.kupi.cz/sleva/vejce",
-        "fetched_at": "2026-12-02 10:11:37"
+        "fetched_at": "2026-12-02 10:20:55"
       },
       {
         "shop": "Supermarket",
@@ -1268,7 +1241,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vejce-cerstva-m",
         "source_page": "https://www.kupi.cz/sleva/vejce",
-        "fetched_at": "2026-12-02 10:11:37"
+        "fetched_at": "2026-12-02 10:20:55"
       }
     ],
     "sádlo": [
@@ -1279,16 +1252,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/penny-market",
         "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 16.9,
-        "unit": "250 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:56"
       },
       {
         "shop": "Supermarket",
@@ -1297,7 +1261,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
         "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:56"
       },
       {
         "shop": "Penny",
@@ -1306,16 +1270,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/sadlo-skvarene-reznikuv-talir",
         "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 23.9,
-        "unit": "250 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/sadlo-skvarene-reznikuv-talir",
-        "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:56"
       },
       {
         "shop": "Globus",
@@ -1324,7 +1279,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/trefa",
         "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:56"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 34.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
+        "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
+        "fetched_at": "2026-12-02 10:20:56"
+      },
+      {
+        "shop": "Kaufland",
+        "price": 42.9,
+        "unit": "1 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/kaufland",
+        "source_page": "https://www.kupi.cz/hledej?f=s%C3%A1dlo",
+        "fetched_at": "2026-12-02 10:20:56"
       }
     ],
     "hovězí zadní": [
@@ -1335,7 +1308,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/hovezi-zadni-bez-kosti",
         "source_page": "https://www.kupi.cz/sleva/hovezi-zadni-bez-kosti",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:57"
       },
       {
         "shop": "Supermarket",
@@ -1344,7 +1317,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/hovezi-zadni-bez-kosti",
         "source_page": "https://www.kupi.cz/sleva/hovezi-zadni-bez-kosti",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:57"
       },
       {
         "shop": "Supermarket",
@@ -1353,7 +1326,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/hovezi-predni-bez-kosti-klizka",
         "source_page": "https://www.kupi.cz/sleva/hovezi-zadni-bez-kosti",
-        "fetched_at": "2026-12-02 10:11:38"
+        "fetched_at": "2026-12-02 10:20:57"
       }
     ],
     "knedlík": [
@@ -1364,7 +1337,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/knedlik",
         "source_page": "https://www.kupi.cz/sleva/knedlik",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:57"
       },
       {
         "shop": "Supermarket",
@@ -1373,7 +1346,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/knedlik",
         "source_page": "https://www.kupi.cz/sleva/knedlik",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:57"
       },
       {
         "shop": "Supermarket",
@@ -1382,7 +1355,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/knedlik-bramborovy",
         "source_page": "https://www.kupi.cz/sleva/knedlik",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:57"
       },
       {
         "shop": "Supermarket",
@@ -1391,7 +1364,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/knedlik",
         "source_page": "https://www.kupi.cz/sleva/knedlik",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:57"
       }
     ],
     "kachní prsa": [
@@ -1402,16 +1375,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kachni-prsa",
         "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 98.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/kachni-prsa",
-        "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:58"
       },
       {
         "shop": "Albert",
@@ -1420,16 +1384,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kachni-prsa",
         "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 159.0,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/kachni-prsa",
-        "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:58"
       },
       {
         "shop": "Supermarket",
@@ -1438,7 +1393,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kachni-prsa",
         "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:58"
       },
       {
         "shop": "Tesco",
@@ -1447,63 +1402,81 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/kruti-prsa",
         "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
-        "fetched_at": "2026-12-02 10:11:39"
+        "fetched_at": "2026-12-02 10:20:58"
+      },
+      {
+        "shop": "Lidl",
+        "price": 219.9,
+        "unit": "1 kg",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/kachni-prsa",
+        "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
+        "fetched_at": "2026-12-02 10:20:58"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 219.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/kachni-prsa",
+        "source_page": "https://www.kupi.cz/sleva/kachni-prsa",
+        "fetched_at": "2026-12-02 10:20:58"
       }
     ],
     "červené víno": [
       {
         "shop": "Kaufland",
-        "price": 99.9,
-        "unit": "1.5 l",
+        "price": 14.9,
+        "unit": "500 g",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
       },
       {
         "shop": "Supermarket",
-        "price": 99.9,
-        "unit": "1.5 l",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 99.9,
+        "price": 14.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
+        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
       },
       {
         "shop": "Tesco",
-        "price": 129.9,
-        "unit": "4 ks",
+        "price": 16.9,
+        "unit": "1 kg",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/tesco",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
       },
       {
-        "shop": "Supermarket",
-        "price": 129.9,
-        "unit": "4 ks",
+        "shop": "Kaufland",
+        "price": 16.9,
+        "unit": "500 g",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
+        "url": "https://www.kupi.cz/sleva/zeli-cervene-kysane",
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
       },
       {
         "shop": "Supermarket",
-        "price": 129.9,
+        "price": 16.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9%20v%C3%ADno",
-        "fetched_at": "2026-12-02 10:11:41"
+        "url": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 19.9,
+        "unit": "400 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/fazole-cervene-essa-konzerva",
+        "source_page": "https://www.kupi.cz/hledej?f=%C4%8Derven%C3%A9",
+        "fetched_at": "2026-12-02 10:20:59"
       }
     ],
     "mléko": [
@@ -1514,16 +1487,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/mleko-trvanlive-bohemilk-15-polotucne",
         "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 9.9,
-        "unit": "1 l",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/mleko",
-        "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
+        "fetched_at": "2026-12-02 10:21:00"
       },
       {
         "shop": "Supermarket",
@@ -1532,16 +1496,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/mleko",
         "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
-      },
-      {
-        "shop": "Kaufland",
-        "price": 9.9,
-        "unit": "1 l",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/letaky/kaufland",
-        "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
+        "fetched_at": "2026-12-02 10:21:00"
       },
       {
         "shop": "Kaufland",
@@ -1550,16 +1505,34 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
         "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
+        "fetched_at": "2026-12-02 10:21:00"
       },
       {
         "shop": "Supermarket",
         "price": 10.9,
-        "unit": "1 l",
+        "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/mleko",
         "source_page": "https://www.kupi.cz/slevy/mleko",
-        "fetched_at": "2026-12-02 10:11:42"
+        "fetched_at": "2026-12-02 10:21:00"
+      },
+      {
+        "shop": "Albert",
+        "price": 11.9,
+        "unit": "1 l",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/mleko-trvanlive-albert-15-polotucne",
+        "source_page": "https://www.kupi.cz/slevy/mleko",
+        "fetched_at": "2026-12-02 10:21:00"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 11.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/mleko",
+        "source_page": "https://www.kupi.cz/slevy/mleko",
+        "fetched_at": "2026-12-02 10:21:00"
       }
     ],
     "tvaroh": [
@@ -1570,16 +1543,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/tvaroh-odtucneny-pilos",
         "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 12.9,
-        "unit": "250 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/tvaroh",
-        "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
+        "fetched_at": "2026-12-02 10:21:01"
       },
       {
         "shop": "Supermarket",
@@ -1588,7 +1552,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/tvaroh",
         "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
+        "fetched_at": "2026-12-02 10:21:01"
       },
       {
         "shop": "Penny",
@@ -1597,16 +1561,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/tvaroh-tucny-karlova-koruna",
         "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 14.9,
-        "unit": "250 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/tvaroh",
-        "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
+        "fetched_at": "2026-12-02 10:21:01"
       },
       {
         "shop": "Supermarket",
@@ -1615,7 +1570,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/tvaroh",
         "source_page": "https://www.kupi.cz/slevy/tvaroh",
-        "fetched_at": "2026-12-02 10:11:44"
+        "fetched_at": "2026-12-02 10:21:01"
+      },
+      {
+        "shop": "COOP",
+        "price": 17.9,
+        "unit": "250 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/tvaroh-odtucneny-ranko",
+        "source_page": "https://www.kupi.cz/slevy/tvaroh",
+        "fetched_at": "2026-12-02 10:21:01"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 17.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/tvaroh",
+        "source_page": "https://www.kupi.cz/slevy/tvaroh",
+        "fetched_at": "2026-12-02 10:21:01"
       }
     ],
     "skořice": [
@@ -1626,34 +1599,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kosik-cz",
         "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
-      },
-      {
-        "shop": "Košík.cz",
-        "price": 14.9,
-        "unit": "23 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/letaky/kosik-cz",
-        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 14.9,
-        "unit": "23 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 14.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
+        "fetched_at": "2026-12-02 10:21:02"
       },
       {
         "shop": "TERNO",
@@ -1662,16 +1608,43 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/trefa",
         "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
+        "fetched_at": "2026-12-02 10:21:02"
       },
       {
         "shop": "Supermarket",
         "price": 14.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
+        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
+        "fetched_at": "2026-12-02 10:21:02"
+      },
+      {
+        "shop": "BILLA",
+        "price": 15.9,
+        "unit": "23 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/billa",
+        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
+        "fetched_at": "2026-12-02 10:21:02"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 15.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
+        "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
+        "fetched_at": "2026-12-02 10:21:02"
+      },
+      {
+        "shop": "TERNO",
+        "price": 18.9,
         "unit": "10 g",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/letaky/trefa",
+        "url": "https://www.kupi.cz/sleva/koreni-skorice-cela-vitana",
         "source_page": "https://www.kupi.cz/hledej?f=sko%C5%99ice",
-        "fetched_at": "2026-12-02 10:11:45"
+        "fetched_at": "2026-12-02 10:21:02"
       }
     ],
     "droždí": [
@@ -1682,16 +1655,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
         "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 3.9,
-        "unit": "42 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "Supermarket",
@@ -1700,7 +1664,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
         "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "BILLA",
@@ -1709,16 +1673,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/drozdi-susene-srdce-domova",
         "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 5.5,
-        "unit": "7 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "Supermarket",
@@ -1727,7 +1682,25 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
         "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
-        "fetched_at": "2026-12-02 10:11:46"
+        "fetched_at": "2026-12-02 10:21:03"
+      },
+      {
+        "shop": "Kaufland",
+        "price": 6.9,
+        "unit": "42 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/drozdi-cerstve-noli",
+        "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
+        "fetched_at": "2026-12-02 10:21:03"
+      },
+      {
+        "shop": "Košík.cz",
+        "price": 7.9,
+        "unit": "7 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/kosik-cz",
+        "source_page": "https://www.kupi.cz/hledej?f=dro%C5%BEd%C3%AD",
+        "fetched_at": "2026-12-02 10:21:03"
       }
     ],
     "borůvky": [
@@ -1738,25 +1711,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/penny-market",
         "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
-      },
-      {
-        "shop": "Penny",
-        "price": 39.9,
-        "unit": "125 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/letaky/penny-market",
-        "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 39.9,
-        "unit": "125 g",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/boruvky",
-        "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "Supermarket",
@@ -1765,7 +1720,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/boruvky",
         "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "BILLA",
@@ -1774,16 +1729,34 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/boruvky",
         "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
+        "fetched_at": "2026-12-02 10:21:03"
+      },
+      {
+        "shop": "TERNO",
+        "price": 49.9,
+        "unit": "125 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/terno",
+        "source_page": "https://www.kupi.cz/sleva/boruvky",
+        "fetched_at": "2026-12-02 10:21:03"
       },
       {
         "shop": "Supermarket",
-        "price": 44.9,
+        "price": 49.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/boruvky",
         "source_page": "https://www.kupi.cz/sleva/boruvky",
-        "fetched_at": "2026-12-02 10:11:47"
+        "fetched_at": "2026-12-02 10:21:03"
+      },
+      {
+        "shop": "Globus",
+        "price": 59.9,
+        "unit": "150 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/globus",
+        "source_page": "https://www.kupi.cz/sleva/boruvky",
+        "fetched_at": "2026-12-02 10:21:03"
       }
     ],
     "cukr": [
@@ -1794,7 +1767,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cukr-krystal-belbake",
         "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
+        "fetched_at": "2026-12-02 10:21:04"
       },
       {
         "shop": "Supermarket",
@@ -1803,7 +1776,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/cukr",
         "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
+        "fetched_at": "2026-12-02 10:21:04"
       },
       {
         "shop": "Albert",
@@ -1812,16 +1785,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/cukr-krupice-ttd",
         "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 12.9,
-        "unit": "1 kg",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/slevy/cukr",
-        "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
+        "fetched_at": "2026-12-02 10:21:04"
       },
       {
         "shop": "Supermarket",
@@ -1830,7 +1794,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/slevy/cukr",
         "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
+        "fetched_at": "2026-12-02 10:21:04"
       },
       {
         "shop": "Albert",
@@ -1839,7 +1803,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/albert",
         "source_page": "https://www.kupi.cz/slevy/cukr",
-        "fetched_at": "2026-12-02 10:11:48"
+        "fetched_at": "2026-12-02 10:21:04"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 15.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/slevy/cukr",
+        "source_page": "https://www.kupi.cz/slevy/cukr",
+        "fetched_at": "2026-12-02 10:21:04"
       }
     ],
     "listové těsto": [
@@ -1850,16 +1823,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/testo-listove",
         "source_page": "https://www.kupi.cz/sleva/testo-listove",
-        "fetched_at": "2026-12-02 10:11:49"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 24.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/testo-listove",
-        "source_page": "https://www.kupi.cz/sleva/testo-listove",
-        "fetched_at": "2026-12-02 10:11:49"
+        "fetched_at": "2026-12-02 10:21:05"
       },
       {
         "shop": "Albert",
@@ -1868,7 +1832,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/testo-listove",
         "source_page": "https://www.kupi.cz/sleva/testo-listove",
-        "fetched_at": "2026-12-02 10:11:49"
+        "fetched_at": "2026-12-02 10:21:05"
       },
       {
         "shop": "Albert",
@@ -1877,16 +1841,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/testo-listove-lef",
         "source_page": "https://www.kupi.cz/sleva/testo-listove",
-        "fetched_at": "2026-12-02 10:11:49"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 34.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/testo-listove",
-        "source_page": "https://www.kupi.cz/sleva/testo-listove",
-        "fetched_at": "2026-12-02 10:11:49"
+        "fetched_at": "2026-12-02 10:21:05"
       }
     ],
     "vanilka": [
@@ -1897,16 +1852,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/vanilka-bourbon-tekute-aroma-belbake",
         "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 49.9,
-        "unit": "20 ml",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=vanilka",
-        "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
         "shop": "Supermarket",
@@ -1915,7 +1861,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=vanilka",
         "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
         "shop": "TERNO",
@@ -1924,16 +1870,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/terno",
         "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
-        "shop": "Supermarket",
+        "shop": "TERNO",
         "price": 59.9,
-        "unit": "3 g",
+        "unit": "50 g",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=vanilka",
+        "url": "https://www.kupi.cz/letaky/terno",
         "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
         "shop": "Supermarket",
@@ -1942,7 +1888,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/hledej?f=vanilka",
         "source_page": "https://www.kupi.cz/hledej?f=vanilka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 64.9,
+        "unit": "1 ks",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/lusk-vanilka-bourbon-vitana",
+        "source_page": "https://www.kupi.cz/hledej?f=vanilka",
+        "fetched_at": "2026-12-02 10:21:06"
       }
     ],
     "šlehačka": [
@@ -1953,25 +1908,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/kaufland",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 29.9,
-        "unit": "250 ml",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 29.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
         "shop": "Penny",
@@ -1980,16 +1917,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/penny-market",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 29.9,
-        "unit": "248 ml",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
+        "fetched_at": "2026-12-02 10:21:06"
       },
       {
         "shop": "Tesco",
@@ -1998,19 +1926,37 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/letaky/tesco",
         "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
-        "fetched_at": "2026-12-02 10:11:50"
-      }
-    ],
-    "paprika červená": [
+        "fetched_at": "2026-12-02 10:21:06"
+      },
       {
         "shop": "Supermarket",
         "price": 29.9,
         "unit": "balení",
         "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/paprika-cervena",
-        "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
+        "url": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
+        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
+        "fetched_at": "2026-12-02 10:21:06"
       },
+      {
+        "shop": "Kaufland",
+        "price": 31.9,
+        "unit": "200 g",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/letaky/kaufland",
+        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
+        "fetched_at": "2026-12-02 10:21:06"
+      },
+      {
+        "shop": "Penny",
+        "price": 31.9,
+        "unit": "248 ml",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/slehacka-ve-spreji-milkeria",
+        "source_page": "https://www.kupi.cz/hledej?f=%C5%A1leha%C4%8Dka",
+        "fetched_at": "2026-12-02 10:21:06"
+      }
+    ],
+    "paprika červená": [
       {
         "shop": "Albert",
         "price": 29.9,
@@ -2018,7 +1964,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/paprika-cervena",
         "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
+        "fetched_at": "2026-12-02 10:21:07"
       },
       {
         "shop": "Albert",
@@ -2027,16 +1973,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/paprika-bila",
         "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
-      },
-      {
-        "shop": "Supermarket",
-        "price": 34.9,
-        "unit": "balení",
-        "valid_until": "aktuální sleva",
-        "url": "https://www.kupi.cz/sleva/paprika-cervena",
-        "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
+        "fetched_at": "2026-12-02 10:21:07"
       },
       {
         "shop": "Supermarket",
@@ -2045,7 +1982,7 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/paprika-cervena",
         "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
+        "fetched_at": "2026-12-02 10:21:07"
       },
       {
         "shop": "Albert",
@@ -2054,7 +1991,16 @@
         "valid_until": "aktuální sleva",
         "url": "https://www.kupi.cz/sleva/paprika-cervena",
         "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
-        "fetched_at": "2026-12-02 10:11:51"
+        "fetched_at": "2026-12-02 10:21:07"
+      },
+      {
+        "shop": "Supermarket",
+        "price": 69.9,
+        "unit": "balení",
+        "valid_until": "aktuální sleva",
+        "url": "https://www.kupi.cz/sleva/paprika-cervena",
+        "source_page": "https://www.kupi.cz/sleva/paprika-cervena",
+        "fetched_at": "2026-12-02 10:21:07"
       }
     ]
   }

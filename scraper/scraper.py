@@ -79,11 +79,12 @@ def _detect_shop(el, fallback_text: str) -> str:
 
 
 def _parse_offer_price(text: str):
-    """
-    Hledá cenu v Kč, ale vyhýbá se čistě přepočtovým cenám za jednotku jako '11,98 Kč / 1 kg',
-    pokud je v textu přítomna i hlavní cena.
-    """
-    cleaned = re.sub(r"\d{1,4}(?:[\s\u00a0.,]\d{1,2})?\s*Kč\s*/\s*\d*\s*(?:kg|g|l|ml|ks)", " ", text, flags=re.IGNORECASE)
+    cleaned = re.sub(
+        r"\d{1,4}(?:[\s\u00a0.,]\d{1,2})?\s*Kč\s*/\s*\d*\s*(?:kg|g|l|ml|ks)",
+        " ",
+        text,
+        flags=re.IGNORECASE,
+    )
     matches = re.findall(r"(\d{1,4}(?:[\s\u00a0.,]\d{1,2})?)\s*Kč", cleaned)
     if not matches:
         matches = re.findall(r"(\d{1,4}(?:[\s\u00a0.,]\d{1,2})?)\s*Kč", text)
@@ -92,7 +93,7 @@ def _parse_offer_price(text: str):
         try:
             val = float(raw)
             if 1.0 <= val <= 5000:
-                return val
+                return round(val, 2)
         except ValueError:
             continue
     return None
@@ -158,7 +159,29 @@ def build_candidate_urls(item_key: str) -> list:
         urls.append(f"{BASE_URL}/slevy/{slug}")
         urls.append(f"{BASE_URL}/sleva/{slug}")
     urls.append(f"{BASE_URL}/hledej?f={quote(clean)}")
+    first_word = clean.split(" ")[0] if " " in clean else ""
+    if first_word and first_word != clean:
+        first_slug = slugify_cs(first_word)
+        if first_slug:
+            urls.append(f"{BASE_URL}/slevy/{first_slug}")
+        urls.append(f"{BASE_URL}/hledej?f={quote(first_word)}")
     return urls
+
+
+def _deduplicate_offers(offers: list) -> list:
+    ordered = sorted(
+        offers,
+        key=lambda x: (x["price"], 1 if x.get("shop") == "Supermarket" else 0),
+    )
+    by_price_unit = {}
+    for offer in ordered:
+        key = (offer["price"], offer["unit"])
+        existing = by_price_unit.get(key)
+        if not existing:
+            by_price_unit[key] = offer
+        elif existing.get("shop") == "Supermarket" and offer.get("shop") != "Supermarket":
+            by_price_unit[key] = offer
+    return sorted(by_price_unit.values(), key=lambda x: x["price"])[:20]
 
 
 def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
@@ -167,7 +190,6 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
         return []
 
     all_offers = []
-    now_str = time.strftime("%Y-%m-%d %H:%M:%S")
 
     for candidate_url in build_candidate_urls(product_clean):
         try:
@@ -179,7 +201,9 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
             parsed = _extract_offers_from_html(resp.text, resp.url, fetched_stamp)
             if parsed:
                 all_offers.extend(parsed)
-                if "/slevy/" in resp.url or "/sleva/" in resp.url:
+                if len(_deduplicate_offers(all_offers)) >= 3 and (
+                    "/slevy/" in resp.url or "/sleva/" in resp.url
+                ):
                     break
         except Exception as exc:
             print(f"[scraper] Chyba u '{candidate_url}': {exc}")
@@ -187,13 +211,7 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
     if not all_offers:
         return []
 
-    unique_offers = {}
-    for offer in all_offers:
-        key = (offer["shop"], offer["price"], offer["unit"])
-        if key not in unique_offers:
-            unique_offers[key] = offer
-
-    return sorted(unique_offers.values(), key=lambda x: x["price"])[:20]
+    return _deduplicate_offers(all_offers)
 
 
 def build_live_json(items: Optional[list] = None, cache_ttl_seconds: int = 0) -> dict:
