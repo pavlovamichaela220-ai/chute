@@ -34,17 +34,7 @@ CACHE_FILE = SCRAPER_DIR / "cache_offers.json"
 LIVE_JSON_FILE = SCRAPER_DIR / "offers_live.json"
 
 DEFAULT_INGREDIENTS = [
-    "česnek", "brambory", "vývar", "majoránka", "pečivo",
-    "drcená rajčata", "cibule", "bazalka", "olivový olej",
-    "hovězí maso", "mrkev", "celer", "petržel", "nudle",
-    "dýně hokaido", "šalotka", "zázvor", "máslo", "lískové ořechy",
-    "špagety", "chilli", "petrželka", "parmezán",
-    "penne", "tuňák", "citron", "kapary",
-    "smetana", "eidam", "čedar", "tymián",
-    "mouka", "žloutky", "pecorino", "vejce", "sádlo",
-    "hovězí zadní", "knedlík", "kachní prsa", "červené víno",
-    "mléko", "tvaroh", "skořice", "droždí", "borůvky", "cukr",
-    "listové těsto", "vanilka", "šlehačka", "paprika červená"
+    "bazalka", "bazalkové pesto", "borůvky", "brambor", "brambory", "bylinky", "bílky", "bílé víno", "candát", "cannelloni", "celer", "cherry rajčata", "chilli", "cibule", "citron", "citrony", "cuketa", "cukr", "cukrářské piškoty", "drcená rajčata", "droždí", "drůbeží játra", "drůbeží maso", "dýně hokaido", "dětská krupička", "eidam", "espresso", "fazole", "fusilli", "guanciale", "hlíva ústřičná", "houby", "hovězí líčka", "hovězí maso", "hořká čokoláda", "hořčice", "hrášek", "imeta", "jablka", "játra", "kachní prsa", "kachní stehna", "kakao", "kapary", "kapr", "klobása", "kmín", "knedlík", "kokosové mléko", "kopr", "krevety", "králík", "kuře", "kuřecí maso", "kuřecí řízky", "kysané zelí", "lanýžové máslo", "linguine", "listové těsto", "losos", "lískové ořechy", "majoránka", "mandle", "mascarpone", "mletá paprika", "mleté hovězí maso", "mléko", "mouka", "mozzarella", "mrkev", "mrkev a cuketa", "mušle vongole", "máslo", "máta", "nudle", "ocet", "olej", "olivový olej", "ovoce", "pancetta", "parmezán", "pecorino", "penne", "pepř", "perník", "petržel", "petrželka", "pečivo", "pivo", "polohrubá mouka", "povidla", "prášek do pečiva", "pórek", "rajčata", "rajčatová omáčka", "ricotta", "rozinky", "rýže", "skořice", "smetana", "strouhanka", "sádlo", "sýr", "sůl", "tagliatelle", "tuňák", "tvaroh", "tymián", "těstoviny", "uzené maso", "vanilkový lusk", "vejce", "vejce navíc", "vepřová panenka", "vepřové maso", "voda", "voda z těstovin", "vývar", "zelí", "zázvor"
 ]
 
 HEADERS = {
