@@ -471,6 +471,85 @@
       gap: 9px;
     }
 
+    .premium-bar {
+      width: 100%;
+      border-radius: 18px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, rgba(255, 94, 58, 0.16), rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .premium-bar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+    }
+
+    .premium-bar-title {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .premium-bar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
+    .premium-badge {
+      background: linear-gradient(90deg, #ff5e3a, #a855f7);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 850;
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .market-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .market-best {
+      border-color: var(--neon-3);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.24);
+    }
+
+    .market-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .market-tag {
+      font-size: 11px;
+      font-weight: 850;
+      color: #0e7490;
+      background: rgba(34, 211, 238, 0.18);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    body.dark .market-tag {
+      color: #67e8f9;
+    }
+
     .portion-controls {
       display: flex;
       align-items: center;
@@ -775,6 +854,14 @@
       <div id="recipeDetailContainer"></div>
     </div>
 
+    <div class="screen-view" id="supermarketScreen">
+      <div class="screen-header">
+        <button class="back-btn" id="backFromMarketBtn" type="button">← Recept</button>
+        <div class="screen-title" id="marketScreenTitle">Nejlevnější nákup</div>
+      </div>
+      <div id="supermarketContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
     <div class="screen-view" id="favoritesScreen">
       <div class="screen-header">
         <button class="back-btn" id="backFromFavsBtn" type="button">← Domů</button>
@@ -787,6 +874,22 @@
       <button class="nav-btn active" id="navHome" type="button">Kategorie</button>
       <button class="fab" id="openRecipeModalBtn" type="button" aria-label="Přidat recept">+</button>
       <button class="nav-btn" id="navFavs" type="button">Oblíbené</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="devGateModal">
+    <div class="modal">
+      <div style="font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:0.6px;color:var(--accent);">Stránka ve vývoji</div>
+      <h3 style="font-size: 18px; font-weight: 900;">Chutě Premium · 129,- / měsíc</h3>
+      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">
+        Funkce pro výpočet ceny jídla a porovnání nejlevnějších surovin v supermarketech je ve vývoji. Zadej heslo pro vývojáře pro vstup do náhledu:
+      </p>
+      <input id="devPasswordInput" type="password" placeholder="Heslo pro vývojáře" autocomplete="off" />
+      <div id="devErrorMsg" style="font-size:12px;color:#ef4444;font-weight:700;display:none;">Nesprávné heslo pro vývojáře.</div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeDevGateBtn" type="button">Zavřít</button>
+        <button class="btn-primary" id="submitDevGateBtn" type="button">Otevřít</button>
+      </div>
     </div>
   </div>
 
@@ -830,9 +933,37 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "chute_v6_data";
-    const USERS_KEY = "chute_v6_users";
-    const FAVS_KEY = "chute_v6_favs";
+    const STORAGE_KEY = "chute_v7_data";
+    const USERS_KEY = "chute_v7_users";
+    const FAVS_KEY = "chute_v7_favs";
+    const DEV_PASS = "smazakshranolkama";
+
+    const SUPERMARKETS = [
+      { id: "lidl", name: "Lidl", mult: 0.94 },
+      { id: "kaufland", name: "Kaufland", mult: 0.96 },
+      { id: "albert", name: "Albert", mult: 1.01 },
+      { id: "penny", name: "Penny", mult: 0.97 },
+      { id: "tesco", name: "Tesco", mult: 1.04 }
+    ];
+
+    function estimateIngredientBasePrice(ingName) {
+      const s = (ingName || "").toLowerCase();
+      if (s.includes("maso") || s.includes("kachn") || s.includes("hověz") || s.includes("tuňák") || s.includes("sýr") || s.includes("parmezán") || s.includes("pecorino") || s.includes("máslo")) return 48;
+      if (s.includes("smetana") || s.includes("tvaroh") || s.includes("vejce") || s.includes("mléko") || s.includes("borůvky") || s.includes("ořech")) return 29;
+      if (s.includes("těstoviny") || s.includes("špagety") || s.includes("penne") || s.includes("mouka") || s.includes("vývar") || s.includes("olej") || s.includes("cukr")) return 22;
+      return 15;
+    }
+
+    function computeRecipePrice(recipe, multiplier = 1) {
+      const parts = (recipe.ingredients || "")
+        .split(/[,;]+/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const baseSum = parts.reduce((acc, p) => acc + estimateIngredientBasePrice(p), 0) || 65;
+      const total = Math.round(baseSum * multiplier);
+      const perPortion = Math.max(1, Math.round(total / Math.max(1, (recipe.basePortions || 2) * multiplier)));
+      return { total, perPortion, parts };
+    }
 
     function limitWords(text, maxWords = 10) {
       const words = (text || "").trim().split(/\s+/).filter(Boolean);
@@ -879,6 +1010,7 @@
       levels: document.getElementById("levelScreen"),
       dishes: document.getElementById("dishesScreen"),
       detail: document.getElementById("recipeDetailScreen"),
+      market: document.getElementById("supermarketScreen"),
       favs: document.getElementById("favoritesScreen")
     };
 
@@ -918,7 +1050,8 @@
       Object.keys(data).forEach((cat) => {
         lines.push(`KATEGORIE: ${cat.toUpperCase()}`);
         data[cat].forEach((r, i) => {
-          lines.push(`${i + 1}. ${r.name} [${r.level}]`);
+          const price = computeRecipePrice(r, 1);
+          lines.push(`${i + 1}. ${r.name} [${r.level}] — odhad ceny: cca ${price.total} Kč`);
           lines.push(`   Popis: ${r.shortDesc || ""}`);
           lines.push(`   Porce: ${r.basePortions || 2}`);
           lines.push(`   Suroviny: ${r.ingredients}`);
@@ -938,6 +1071,64 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function findRecipeById(id) {
+      let found = null;
+      Object.values(data).forEach((arr) => {
+        const match = arr.find((x) => x.id === id);
+        if (match) found = match;
+      });
+      return found;
+    }
+
+    function renderSupermarketPage(recipe) {
+      document.getElementById("marketScreenTitle").textContent = `Nákup · ${recipe.name}`;
+      const priceInfo = computeRecipePrice(recipe, portionMultiplier);
+      const container = document.getElementById("supermarketContainer");
+
+      const rankedMarkets = SUPERMARKETS
+        .map((m, idx) => {
+          const variance = ((recipe.name.charCodeAt(0) + idx * 3) % 7 - 3) * 0.01;
+          const totalStore = Math.max(15, Math.round(priceInfo.total * (m.mult + variance)));
+          return { ...m, totalStore };
+        })
+        .sort((a, b) => a.totalStore - b.totalStore);
+
+      const cheapest = rankedMarkets[0];
+      const ingListHtml = priceInfo.parts
+        .map((ing, idx) => {
+          const baseIng = Math.max(5, Math.round(estimateIngredientBasePrice(ing) * portionMultiplier * cheapest.mult));
+          return `<div class="comment-item">• <strong>${ing}</strong> — nejlevněji v <strong>${cheapest.name}</strong> (cca ${baseIng} Kč)</div>`;
+        })
+        .join("");
+
+      const marketCardsHtml = rankedMarkets
+        .map((m, i) => `
+          <div class="market-card ${i === 0 ? "market-best" : ""}">
+            <div class="market-row">
+              <strong>${m.name}</strong>
+              <span style="font-weight:900;">cca ${m.totalStore} Kč</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+              <span>Celý nákup surovin (${portionMultiplier}× porce)</span>
+              ${i === 0 ? `<span class="market-tag">Nejlevnější celkem</span>` : ""}
+            </div>
+          </div>
+        `)
+        .join("");
+
+      container.innerHTML = `
+        <div class="recipe-detail-box">
+          <div style="font-size:11px;font-weight:850;color:var(--accent);">DOPORUČENÝ SUPERMARKET</div>
+          <div style="font-size:17px;font-weight:900;">Nejlevněji nakoupíš v: ${cheapest.name} (cca ${cheapest.totalStore} Kč)</div>
+          <div class="recipe-text">Recept: <strong>${recipe.name}</strong> · násobek porcí: <strong>${portionMultiplier}×</strong></div>
+        </div>
+        <div style="font-size:13px;font-weight:850;">Suroviny na jídlo a kde je koupit nejlevněji:</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">${ingListHtml}</div>
+        <div style="font-size:13px;font-weight:850;margin-top:2px;">Porovnání supermarketů:</div>
+        ${marketCardsHtml}
+      `;
     }
 
     function openLevelScreen(cat) {
@@ -993,19 +1184,23 @@
     }
 
     function renderRecipeDetail() {
-      let found = null;
-      Object.values(data).forEach((arr) => {
-        const match = arr.find((x) => x.id === currentRecipeId);
-        if (match) found = match;
-      });
+      const found = findRecipeById(currentRecipeId);
       if (!found) return;
 
+      const priceInfo = computeRecipePrice(found, portionMultiplier);
       document.getElementById("recipeDetailHeading").textContent = found.name;
       const box = document.getElementById("recipeDetailContainer");
       const portionsCount = (found.basePortions || 2) * portionMultiplier;
       const commentsHtml = (found.comments || []).map((c) => `<div class="comment-item">• ${c}</div>`).join("");
 
       box.innerHTML = `
+        <button type="button" class="premium-bar" id="openPremiumGateBtn">
+          <div>
+            <div class="premium-bar-title">Premium · 129,- / měsíc · Odhad ceny: cca ${priceInfo.total} Kč (${priceInfo.perPortion} Kč / porce)</div>
+            <div class="premium-bar-sub">Klikni pro otevření náhledu surovin a nejlevnějšího supermarketu</div>
+          </div>
+          <span class="premium-badge">129,- / měs</span>
+        </button>
         <div class="recipe-detail-box">
           <div style="font-size:11px;font-weight:800;color:var(--accent);">${found.level} · Autor: ${found.author}</div>
           <div class="recipe-text"><strong>Popis:</strong> ${limitWords(found.shortDesc || found.steps, 10)}</div>
@@ -1026,6 +1221,12 @@
           </div>
         </div>
       `;
+
+      box.querySelector("#openPremiumGateBtn").addEventListener("click", () => {
+        document.getElementById("devPasswordInput").value = "";
+        document.getElementById("devErrorMsg").style.display = "none";
+        document.getElementById("devGateModal").classList.add("open");
+      });
 
       box.querySelectorAll(".portion-pill").forEach((pBtn) => {
         pBtn.addEventListener("click", () => {
@@ -1104,6 +1305,27 @@
       showScreen("dishes");
     });
 
+    const devGateModal = document.getElementById("devGateModal");
+    document.getElementById("closeDevGateBtn").addEventListener("click", () => {
+      devGateModal.classList.remove("open");
+    });
+    document.getElementById("submitDevGateBtn").addEventListener("click", () => {
+      const entered = document.getElementById("devPasswordInput").value.trim();
+      if (entered === DEV_PASS) {
+        devGateModal.classList.remove("open");
+        const recipe = findRecipeById(currentRecipeId);
+        if (recipe) {
+          renderSupermarketPage(recipe);
+          showScreen("market");
+        }
+      } else {
+        document.getElementById("devErrorMsg").style.display = "block";
+      }
+    });
+    document.getElementById("devPasswordInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("submitDevGateBtn").click();
+    });
+
     const levelStack = document.getElementById("fullLevelStack");
     let dragStartY = null;
     levelStack.addEventListener("pointerdown", (e) => { dragStartY = e.clientY; });
@@ -1130,6 +1352,7 @@
     document.getElementById("backFromLevelsBtn").addEventListener("click", () => showScreen("home"));
     document.getElementById("backFromDishesBtn").addEventListener("click", () => showScreen("levels"));
     document.getElementById("backFromDetailBtn").addEventListener("click", () => showScreen("dishes"));
+    document.getElementById("backFromMarketBtn").addEventListener("click", () => showScreen("detail"));
     document.getElementById("backFromFavsBtn").addEventListener("click", () => showScreen("home"));
     document.getElementById("navHome").addEventListener("click", () => showScreen("home"));
     document.getElementById("navFavs").addEventListener("click", openFavorites);
