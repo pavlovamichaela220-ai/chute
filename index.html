@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chutě v1.01 — receptář</title>
+  <title>chutě v1.02 — receptář</title>
   <style>
     :root {
       --bg-outer: #ff6a3d;
@@ -772,7 +772,7 @@
     <div class="top-bar">
       <div class="brand-wrap" id="brandBtn">
         <div class="brand">chutě<span class="brand-dot"></span></div>
-        <span class="version-badge" id="appVersionBadge">v1.01</span>
+        <span class="version-badge" id="appVersionBadge">v1.02</span>
       </div>
       <div class="top-actions">
         <button class="pill-btn neon-txt" id="exportTxtBtn" type="button">Seznam .txt</button>
@@ -903,7 +903,7 @@
       <div style="font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:0.6px;color:var(--accent);">Stránka ve vývoji</div>
       <h3 style="font-size: 18px; font-weight: 900;">Chutě Premium · 129,- / měsíc</h3>
       <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">
-        Funkce pro výpočet ceny jídla a porovnání nejlevnějších surovin v supermarketech je ve vývoji. Zadej heslo pro vývojáře pro vstup do náhledu:
+        Funkce pro výpočet ceny jídla a porovnání nejlevnějších surovin z Kupi.cz je ve vývoji. Zadej heslo pro vývojáře pro vstup do náhledu:
       </p>
       <input id="devPasswordInput" type="password" placeholder="Heslo pro vývojáře" autocomplete="off" />
       <div id="devErrorMsg" style="font-size:12px;color:#ef4444;font-weight:700;display:none;">Nesprávné heslo pro vývojáře.</div>
@@ -954,11 +954,13 @@
   </div>
 
   <script>
-    const APP_VERSION = "v1.01";
-    const STORAGE_KEY = "chute_v8_data";
-    const USERS_KEY = "chute_v8_users";
-    const FAVS_KEY = "chute_v8_favs";
+    const APP_VERSION = "v1.02";
+    const STORAGE_KEY = "chute_v9_data";
+    const USERS_KEY = "chute_v9_users";
+    const FAVS_KEY = "chute_v9_favs";
     const DEV_PASS = "smazakshranolkama";
+
+    let liveKupiData = null;
 
     const SUPERMARKETS = [
       { id: "lidl", name: "Lidl", mult: 0.94 },
@@ -968,7 +970,27 @@
       { id: "tesco", name: "Tesco", mult: 1.04 }
     ];
 
+    function normalizeKey(str) {
+      return (str || "").toLowerCase().trim().replace(/\s+/g, " ");
+    }
+
+    function getLiveOffersForIngredient(ingName) {
+      const clean = normalizeKey(ingName);
+      if (!liveKupiData || !liveKupiData.ingredients) return [];
+      if (liveKupiData.ingredients[clean] && liveKupiData.ingredients[clean].length) {
+        return liveKupiData.ingredients[clean];
+      }
+      const matchKey = Object.keys(liveKupiData.ingredients).find(
+        (k) => clean.includes(k) || k.includes(clean)
+      );
+      return matchKey ? liveKupiData.ingredients[matchKey] : [];
+    }
+
     function estimateIngredientBasePrice(ingName) {
+      const liveOffers = getLiveOffersForIngredient(ingName);
+      if (liveOffers.length > 0 && typeof liveOffers[0].price === "number") {
+        return Math.max(5, Math.round(liveOffers[0].price));
+      }
       const s = (ingName || "").toLowerCase();
       if (s.includes("maso") || s.includes("kachn") || s.includes("hověz") || s.includes("tuňák") || s.includes("sýr") || s.includes("parmezán") || s.includes("pecorino") || s.includes("máslo")) return 48;
       if (s.includes("smetana") || s.includes("tvaroh") || s.includes("vejce") || s.includes("mléko") || s.includes("borůvky") || s.includes("ořech")) return 29;
@@ -985,6 +1007,23 @@
       const total = Math.round(baseSum * multiplier);
       const perPortion = Math.max(1, Math.round(total / Math.max(1, (recipe.basePortions || 2) * multiplier)));
       return { total, perPortion, parts };
+    }
+
+    async function loadLiveKupiJson() {
+      try {
+        const res = await fetch(`scraper/offers_live.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        liveKupiData = await res.json();
+        if (currentRecipeId) {
+          if (screens.detail.classList.contains("active")) renderRecipeDetail();
+          if (screens.market.classList.contains("active")) {
+            const rec = findRecipeById(currentRecipeId);
+            if (rec) renderSupermarketPage(rec);
+          }
+        }
+      } catch (_) {
+        // Fallback na odhadované ceny, pokud offers_live.json ještě není vygenerovaný
+      }
     }
 
     function limitWords(text, maxWords = 10) {
@@ -1111,21 +1150,42 @@
       const priceInfo = computeRecipePrice(recipe, portionMultiplier);
       const container = document.getElementById("supermarketContainer");
 
-      const rankedMarkets = SUPERMARKETS
-        .map((m, idx) => {
-          const variance = ((recipe.name.charCodeAt(0) + idx * 3) % 7 - 3) * 0.01;
-          const totalStore = Math.max(15, Math.round(priceInfo.total * (m.mult + variance)));
-          return { ...m, totalStore };
+      const storeTotals = {};
+      SUPERMARKETS.forEach((m) => { storeTotals[m.name] = 0; });
+
+      const ingListHtml = priceInfo.parts
+        .map((ing) => {
+          const liveOffers = getLiveOffersForIngredient(ing);
+          if (liveOffers.length > 0) {
+            const best = liveOffers[0];
+            const bestPrice = Math.max(5, Math.round(best.price * portionMultiplier));
+            SUPERMARKETS.forEach((m) => {
+              const matchStoreOffer = liveOffers.find((o) => o.shop.toLowerCase() === m.name.toLowerCase());
+              const storePrice = matchStoreOffer
+                ? Math.round(matchStoreOffer.price * portionMultiplier)
+                : Math.round(best.price * portionMultiplier * m.mult);
+              storeTotals[m.name] += storePrice;
+            });
+            const shopLabel = best.shop && best.shop !== "Akce Supermarket" ? best.shop : "nejlevnější nabídka z Kupi.cz";
+            return `<div class="comment-item">• <strong>${ing}</strong> — <strong>${shopLabel}</strong> (${bestPrice} Kč · ${best.unit})</div>`;
+          } else {
+            const est = Math.max(5, Math.round(estimateIngredientBasePrice(ing) * portionMultiplier));
+            SUPERMARKETS.forEach((m) => {
+              storeTotals[m.name] += Math.max(5, Math.round(est * m.mult));
+            });
+            return `<div class="comment-item">• <strong>${ing}</strong> — odhad cca ${est} Kč</div>`;
+          }
         })
+        .join("");
+
+      const rankedMarkets = SUPERMARKETS
+        .map((m) => ({ ...m, totalStore: Math.max(15, storeTotals[m.name]) }))
         .sort((a, b) => a.totalStore - b.totalStore);
 
       const cheapest = rankedMarkets[0];
-      const ingListHtml = priceInfo.parts
-        .map((ing) => {
-          const baseIng = Math.max(5, Math.round(estimateIngredientBasePrice(ing) * portionMultiplier * cheapest.mult));
-          return `<div class="comment-item">• <strong>${ing}</strong> — nejlevněji v <strong>${cheapest.name}</strong> (cca ${baseIng} Kč)</div>`;
-        })
-        .join("");
+      const liveInfoText = liveKupiData && liveKupiData.updated_at
+        ? `Live data Kupi.cz (${liveKupiData.updated_at})`
+        : "Odhad cen (spusť scraper/scraper.py pro čerstvá data z Kupi.cz)";
 
       const marketCardsHtml = rankedMarkets
         .map((m, i) => `
@@ -1146,7 +1206,7 @@
         <div class="recipe-detail-box">
           <div style="font-size:11px;font-weight:850;color:var(--accent);">DOPORUČENÝ SUPERMARKET</div>
           <div style="font-size:17px;font-weight:900;">Nejlevněji nakoupíš v: ${cheapest.name} (cca ${cheapest.totalStore} Kč)</div>
-          <div class="recipe-text">Recept: <strong>${recipe.name}</strong> · násobek porcí: <strong>${portionMultiplier}×</strong></div>
+          <div class="recipe-text">Recept: <strong>${recipe.name}</strong> · násobek porcí: <strong>${portionMultiplier}×</strong> · ${liveInfoText}</div>
         </div>
         <div style="font-size:13px;font-weight:850;">Suroviny na jídlo a kde je koupit nejlevněji:</div>
         <div style="display:flex;flex-direction:column;gap:6px;">${ingListHtml}</div>
@@ -1220,7 +1280,7 @@
       box.innerHTML = `
         <button type="button" class="premium-bar" id="openPremiumGateBtn">
           <div>
-            <div class="premium-bar-title">Premium · 129,- / měsíc · Odhad ceny: cca ${priceInfo.total} Kč (${priceInfo.perPortion} Kč / porce)</div>
+            <div class="premium-bar-title">Premium · 129,- / měsíc · Cena: cca ${priceInfo.total} Kč (${priceInfo.perPortion} Kč / porce)</div>
             <div class="premium-bar-sub">Klikni pro otevření náhledu surovin a nejlevnějšího supermarketu</div>
           </div>
           <span class="premium-badge">129,- / měs</span>
@@ -1461,6 +1521,7 @@
 
     updateCounts();
     updateAuthUI();
+    loadLiveKupiJson();
   </script>
 </body>
 </html>

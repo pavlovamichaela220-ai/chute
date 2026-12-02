@@ -4,6 +4,7 @@ import time
 import unicodedata
 from html import unescape
 from pathlib import Path
+from typing import Optional
 from urllib.parse import quote, urljoin
 
 import requests
@@ -28,7 +29,23 @@ SHOPS = [
     "JIP",
 ]
 
-CACHE_FILE = Path(__file__).parent / "cache_offers.json"
+SCRAPER_DIR = Path(__file__).parent
+CACHE_FILE = SCRAPER_DIR / "cache_offers.json"
+LIVE_JSON_FILE = SCRAPER_DIR / "offers_live.json"
+
+DEFAULT_INGREDIENTS = [
+    "česnek", "brambory", "vývar", "majoránka", "pečivo",
+    "drcená rajčata", "cibule", "bazalka", "olivový olej",
+    "hovězí maso", "mrkev", "celer", "petržel", "nudle",
+    "dýně hokaido", "šalotka", "zázvor", "máslo", "lískové ořechy",
+    "špagety", "chilli", "petrželka", "parmezán",
+    "penne", "tuňák", "citron", "kapary",
+    "smetana", "eidam", "čedar", "tymián",
+    "mouka", "žloutky", "pecorino", "vejce", "sádlo",
+    "hovězí zadní", "knedlík", "kachní prsa", "červené víno",
+    "mléko", "tvaroh", "skořice", "droždí", "borůvky", "cukr",
+    "listové těsto", "vanilka", "šlehačka", "paprika červená"
+]
 
 HEADERS = {
     "User-Agent": (
@@ -91,9 +108,9 @@ def _parse_price(text: str):
         return None
 
 
-def _extract_offers_from_html(html_text: str, page_url: str) -> list[dict]:
+def _extract_offers_from_html(html_text: str, page_url: str) -> list:
     soup = BeautifulSoup(unescape(html_text), "html.parser")
-    offers: list[dict] = []
+    offers = []
 
     candidates = soup.select(
         '[class*="discount"], [class*="offer"], [class*="product"], [class*="item"], tr, li'
@@ -142,7 +159,7 @@ def _extract_offers_from_html(html_text: str, page_url: str) -> list[dict]:
     return offers
 
 
-def build_candidate_urls(item_key: str) -> list[str]:
+def build_candidate_urls(item_key: str) -> list:
     clean = " ".join(item_key.lower().strip().split())
     slug = slugify_cs(clean)
     urls = []
@@ -153,7 +170,7 @@ def build_candidate_urls(item_key: str) -> list[str]:
     return urls
 
 
-def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list[dict]:
+def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list:
     product_clean = " ".join(item_key.lower().strip().split())
     if not product_clean:
         return []
@@ -164,7 +181,7 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list[dict
     if cache_ttl_seconds > 0 and cached and (now - cached.get("ts", 0)) < cache_ttl_seconds:
         return cached.get("offers", [])
 
-    all_offers: list[dict] = []
+    all_offers = []
 
     for candidate_url in build_candidate_urls(product_clean):
         try:
@@ -183,7 +200,7 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list[dict
     if not all_offers:
         return cached.get("offers", []) if cached else []
 
-    unique_offers: dict[tuple, dict] = {}
+    unique_offers = {}
     for offer in all_offers:
         key = (offer["shop"], offer["price"], offer["unit"])
         if key not in unique_offers:
@@ -196,47 +213,28 @@ def search_kupi_for_item(item_key: str, cache_ttl_seconds: int = 0) -> list[dict
     return sorted_offers
 
 
-def scrape_recipe_ingredients(ingredients_csv: str, cache_ttl_seconds: int = 0) -> dict:
-    items = [x.strip() for x in re.split(r"[,;]+", ingredients_csv or "") if x.strip()]
-    report = {}
-    for item in items:
-        report[item] = search_kupi_for_item(item, cache_ttl_seconds=cache_ttl_seconds)
-    return report
+def build_live_json(items: Optional[list] = None, cache_ttl_seconds: int = 0) -> dict:
+    target_items = items or DEFAULT_INGREDIENTS
+    ingredients_map = {}
+    for item in target_items:
+        key = " ".join(item.lower().strip().split())
+        if not key:
+            continue
+        offers = search_kupi_for_item(key, cache_ttl_seconds=cache_ttl_seconds)
+        ingredients_map[key] = offers[:6]
 
-
-def get_nearby_stores(lat: float, lon: float) -> list[dict]:
-    return [
-        {
-            "name": "Albert Supermarket",
-            "address": "Pražská 12",
-            "distance": "0.4",
-            "lat": lat + 0.005,
-            "lon": lon + 0.005,
-            "deal": "Aktuální akce podle GPS",
-        },
-        {
-            "name": "Lidl",
-            "address": "Strakonická 45",
-            "distance": "0.8",
-            "lat": lat - 0.006,
-            "lon": lon + 0.004,
-            "deal": "Aktuální akce podle GPS",
-        },
-        {
-            "name": "Penny Market",
-            "address": "Husova tř. 8",
-            "distance": "1.2",
-            "lat": lat + 0.008,
-            "lon": lon - 0.003,
-            "deal": "Aktuální akce podle GPS",
-        },
-    ]
+    payload = {
+        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "ingredients": ingredients_map,
+    }
+    LIVE_JSON_FILE.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return payload
 
 
 if __name__ == "__main__":
-    for test_item in ["brambory", "paprika červená"]:
-        print("Kandidátní URL:", build_candidate_urls(test_item))
-        res = search_kupi_for_item(test_item, cache_ttl_seconds=0)
-        print(f"'{test_item}' -> nalezeno {len(res)} nabídek")
-        for r in res[:3]:
-            print("  ", r)
+    data = build_live_json(cache_ttl_seconds=0)
+    print(f"Vygenerováno {len(data['ingredients'])} surovin do {LIVE_JSON_FILE.name} ({data['updated_at']})")
+    for sample in ["brambory", "paprika červená"]:
+        print(f"  {sample}:", data["ingredients"].get(sample, [])[:2])
